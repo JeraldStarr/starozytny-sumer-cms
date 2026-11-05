@@ -1,0 +1,1 @@
+module.exports = () => ({ graphql: { enabled: true, config: { endpoint: '/graphql', shadowCRUD: true, landingPage: process.env.NODE_ENV !== 'production', depthLimit: 7, defaultLimit: 20, maxLimit: 100 } } });

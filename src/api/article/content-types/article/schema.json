@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Artykuł"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "path": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "regex": "^/.*$"
+    },
+    "description": {
+      "type": "text"
+    },
+    "bodyHtml": {
+      "type": "text",
+      "required": true
+    },
+    "breadcrumbsHtml": {
+      "type": "text"
+    }
+  }
+}

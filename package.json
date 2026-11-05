@@ -1,0 +1,25 @@
+{
+  "name": "starozytny-sumer-cms",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "build": "strapi build",
+    "start": "strapi start"
+  },
+  "dependencies": {
+    "@strapi/strapi": "5.61.0",
+    "@strapi/plugin-graphql": "5.61.0",
+    "@strapi/plugin-users-permissions": "5.61.0",
+    "better-sqlite3": "13.0.3",
+    "pg": "8.23.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6",
+    "styled-components": "6.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
