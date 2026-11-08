@@ -1,0 +1,102 @@
+// Preview-only rules: never imported by Nuxt or written into article HTML.
+export const articleEditorStyles = `
+  .ck { --ck-editor-min-height: 500px; }
+  .ck.ck-content { line-height: 1.6; overflow-wrap: break-word; }
+  .ck.ck-content .wstep { font-weight: 600; color: #a67f00; }
+  .ck.ck-content .daty_zrodla { font-size: .85em; opacity: .85; }
+
+  /* Editing is linear: legacy floats and inline image widths must not
+     squeeze captions or make subsequent paragraphs flow alongside images. */
+  .ck.ck-content figure.image,
+  .ck.ck-content figure:has(> figcaption),
+  .ck.ck-content .image-inline {
+    display: block;
+    position: relative;
+    float: none !important;
+    clear: both;
+    box-sizing: border-box;
+    width: auto !important;
+    min-width: 0;
+    max-width: 100%;
+    margin: 1.5rem 0;
+  }
+
+  .ck.ck-content figure.image > a { display: block; }
+  .ck.ck-content figure.image img,
+  .ck.ck-content figure:has(> figcaption) img,
+  .ck.ck-content .image-inline img {
+    display: block;
+    float: none;
+    width: auto !important;
+    max-width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  .ck.ck-content figure > figcaption {
+    display: block;
+    position: static;
+    float: none;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: .5rem 0 0;
+    padding: .5rem .75rem;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    font-size: .9em;
+    line-height: 1.5;
+  }
+
+  .ck.ck-content .plywaPrawo,
+  .ck.ck-content .plywaLewo {
+    float: none !important;
+    clear: both;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .ck.ck-content .notes,
+  .ck.ck-content .notes_right,
+  .ck.ck-content .quote {
+    display: flow-root;
+    float: none !important;
+    clear: both;
+    box-sizing: border-box;
+    width: auto !important;
+    max-width: 100%;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border: 1px solid var(--ck-color-base-border);
+    border-radius: 4px;
+    background: var(--ck-color-base-foreground);
+    color: inherit;
+  }
+
+  .ck.ck-content .naglowek_notes {
+    margin: .75rem 0;
+    font-size: 1em;
+    font-weight: 600;
+    text-align: left;
+  }
+  .ck.ck-content .notes ol,
+  .ck.ck-content .notes ul,
+  .ck.ck-content .notes_right ol,
+  .ck.ck-content .notes_right ul {
+    margin: .5rem 0 1rem;
+    padding-left: 1.75rem;
+  }
+  .ck.ck-content .notes p,
+  .ck.ck-content .notes_right p { margin: .5rem 0; }
+  .ck.ck-content img.malyDingir,
+  .ck.ck-content img.dingir,
+  .ck.ck-content .malyDingir img,
+  .ck.ck-content .dingir img { width: 35px !important; }
+  .ck.ck-content .article-footer,
+  .ck.ck-content .gora_strony { clear: both; }
+`;

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "article",
     "pluralName": "articles",
-    "displayName": "Artykuł"
+    "displayName": "Artykuły"
   },
   "options": {
     "draftAndPublish": true
@@ -24,11 +24,28 @@
       "type": "text"
     },
     "bodyHtml": {
-      "type": "text",
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "articleHtml"
+      },
       "required": true
     },
     "breadcrumbsHtml": {
-      "type": "text"
+      "type": "text",
+      "pluginOptions": {
+        "content-manager": {
+          "visible": false
+        },
+        "content-type-builder": {
+          "visible": false
+        }
+      }
+    },
+    "breadcrumbs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "navigation.breadcrumb"
     }
   }
 }

@@ -446,7 +446,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
 export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   collectionName: 'articles';
   info: {
-    displayName: 'Artyku\u0142';
+    displayName: 'Artyku\u0142y';
     pluralName: 'articles';
     singularName: 'article';
   };
@@ -454,8 +454,24 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    bodyHtml: Schema.Attribute.Text & Schema.Attribute.Required;
-    breadcrumbsHtml: Schema.Attribute.Text;
+    bodyHtml: Schema.Attribute.RichText &
+      Schema.Attribute.Required &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor5.CKEditor',
+        {
+          preset: 'articleHtml';
+        }
+      >;
+    breadcrumbs: Schema.Attribute.Component<'navigation.breadcrumb', true>;
+    breadcrumbsHtml: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        'content-manager': {
+          visible: false;
+        };
+        'content-type-builder': {
+          visible: false;
+        };
+      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

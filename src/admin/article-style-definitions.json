@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Wstęp artykułu",
+    "element": "p",
+    "classes": [
+      "wstep"
+    ]
+  },
+  {
+    "name": "Źródła i daty",
+    "element": "p",
+    "classes": [
+      "daty_zrodla"
+    ]
+  }
+]

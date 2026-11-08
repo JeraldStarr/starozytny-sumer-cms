@@ -1,5 +1,12 @@
 module.exports = {
  async bootstrap({ strapi }) {
+  await require('./utils/migrate-breadcrumbs').migrateBreadcrumbs(strapi);
+  // Local migration only: never overwrite an existing homepage or publish its drafts.
+  if (process.env.NODE_ENV !== 'production' && process.env.SEED_HOME === 'true') {
+    const home = require('../seed/home.json');
+    const exists = await strapi.documents('api::article.article').findFirst({ filters: { path: home.path } });
+    if (!exists) await strapi.documents('api::article.article').create({ data: home, status: 'published' });
+  }
   if (process.env.NODE_ENV === 'production' || process.env.SEED_UR !== 'true') return;
   const data = require('../seed/ur.json');
   const existing = await strapi.documents('api::article.article').findFirst({ filters: { path: data.path } });

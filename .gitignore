@@ -13,3 +13,5 @@ public/uploads/*
 .runtime/
 .strapi/
 .strapi-updater.json
+
+.backups/

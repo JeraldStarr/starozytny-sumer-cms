@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_navigation_breadcrumbs",
+  "info": {
+    "displayName": "Pozycja nawigacji"
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "regex": "^/(?!/).*"
+    }
+  }
+}
