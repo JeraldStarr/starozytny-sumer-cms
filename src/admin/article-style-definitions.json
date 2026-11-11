@@ -5,12 +5,5 @@
     "classes": [
       "wstep"
     ]
-  },
-  {
-    "name": "Źródła i daty",
-    "element": "p",
-    "classes": [
-      "daty_zrodla"
-    ]
   }
 ]

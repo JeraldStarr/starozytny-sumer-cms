@@ -31,21 +31,39 @@
       },
       "required": true
     },
-    "breadcrumbsHtml": {
-      "type": "text",
-      "pluginOptions": {
-        "content-manager": {
-          "visible": false
-        },
-        "content-type-builder": {
-          "visible": false
-        }
-      }
-    },
     "breadcrumbs": {
       "type": "component",
       "repeatable": true,
       "component": "navigation.breadcrumb"
+    },
+    "dates": {
+      "type": "component",
+      "repeatable": false,
+      "component": "article.dates"
+    },
+    "sources": {
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "articleReferences"
+      }
+    },
+    "illustrationSources": {
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "articleReferences"
+      }
+    },
+    "watermark": {
+      "type": "component",
+      "repeatable": false,
+      "component": "article.watermark"
+    },
+    "footerWatermark": {
+      "type": "component",
+      "repeatable": false,
+      "component": "article.watermark"
     }
   }
 }

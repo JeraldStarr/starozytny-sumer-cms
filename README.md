@@ -29,7 +29,7 @@ Pole `bodyHtml` korzysta z CKEditor 5 (lokalna integracja `@_sh/strapi-plugin-ck
 
 Integracja używa otwartoźródłowego CKEditora z konfiguracją `licenseKey: 'GPL'`, bez klucza trial, zewnętrznego CDN i funkcji premium. Przy dystrybucji edytora obowiązują warunki licencji CKEditora; samej instalacji nie towarzyszy abonament.
 
-`breadcrumbs` to lista: `label` (nazwa) i `href` (opcjonalny lokalny adres). Ostatnia pozycja zwykle nie ma adresu. Dawne pole `breadcrumbsHtml` pozostaje ukryte jako zgodność z istniejącymi publikacjami. Przy starcie brakująca lista jest uzupełniana wyłącznie w wersji roboczej; nic nie publikuje się automatycznie. Pierwsza publikacja udostępni nową listę frontendowi. Migracja nie nadpisuje istniejącej listy ani treści artykułu.
+`breadcrumbs` to jedyne pole nawigacji: lista pozycji z nazwą (`label`) i opcjonalnym lokalnym adresem (`href`). Ostatnia pozycja zwykle nie ma adresu. Nawigację edytuj i publikuj razem z artykułem.
 
 Ilustracje starego Ur są skopiowane do `public/grafika` na potrzeby podglądu CMS. Nowe obrazy wybieraj z biblioteki mediów. Na produkcji skonfiguruj publiczny adres mediów po stronie Nuxta (`NUXT_STRAPI_MEDIA_URL`).
 
@@ -37,7 +37,7 @@ Po instalacji pluginu i zmianie konfiguracji panelu zatrzymaj własny `npm run d
 
 ## Weryfikacja migracji
 
-`npm test` sprawdza import nawigacji i ochronę istniejących wersji roboczych. Sprawdzono również oba buildy produkcyjne, zachowanie tekstu, klas CSS, 11 obrazów, 9 podpisów i 37 linków Ur podczas przejścia przez edytor w Firefoxie oraz publikację na osobnej bazie bez przebudowy Nuxta.
+`npm test` sprawdza migrację stopki i ochronę istniejących wersji roboczych. Sprawdzono również oba buildy produkcyjne, zachowanie tekstu, klas CSS, 11 obrazów, 9 podpisów i 37 linków Ur podczas przejścia przez edytor w Firefoxie oraz publikację na osobnej bazie bez przebudowy Nuxta.
 
 Podgląd CKEditora używa `src/admin/editor-styles.js`: ilustracje i podpisy są pełnymi blokami, a panele informacyjne nie opływają tekstu. Reguły dotyczą wyłącznie edytora i nie zmieniają HTML ani stylów Nuxta. Sprawdzono układ przy szerokościach okna 1280 i 640 px oraz niezmienność wyniku `editor.getData()` po zastosowaniu stylów.
 
@@ -45,4 +45,40 @@ Podgląd CKEditora używa `src/admin/editor-styles.js`: ilustracje i podpisy są
 
 Artykuł „Starożytny Sumer - Strona o cywilizacji Sumerów” ma ścieżkę `/`. `SEED_HOME=true` importuje go lokalnie tylko wtedy, gdy nie istnieje; nie nadpisuje edycji ani szkiców. Import obejmuje całą dotychczasową treść strony głównej, a względne linki są zamienione na adresy od korzenia witryny.
 
-W CKEditorze wybierz akapit, otwórz „Style” i wybierz „Wstęp artykułu” — edytor doda klasę `wstep` bez wpisywania HTML. „Źródła i daty” przypisuje klasę `daty_zrodla`. Ponowne wybranie aktywnego stylu usuwa go z akapitu. Nagłówki wybieraj z listy nagłówków. Definicje są w `src/admin/article-style-definitions.json`; wygląd w CMS jest podglądem, a wygląd opublikowanej treści określa CSS Nuxta.
+W CKEditorze wybierz akapit, otwórz „Style” i wybierz „Wstęp artykułu” — edytor doda klasę `wstep` bez wpisywania HTML. Daty i bibliografię uzupełniaj w osobnych polach stopki, opisanych poniżej. Ponowne wybranie aktywnego stylu usuwa go z akapitu. Nagłówki wybieraj z listy nagłówków. Definicje są w `src/admin/article-style-definitions.json`; wygląd w CMS jest podglądem, a wygląd opublikowanej treści określa CSS Nuxta.
+
+## Stopka artykułu — trzy sekcje
+
+- **Daty**: komponent z wyborem daty pierwszej publikacji i daty aktualizacji treści. To daty redakcyjne, niezależne od technicznego `publishedAt` Strapi.
+- **Źródła**: edytor wizualny listy bibliograficznej, z kursywą i linkami.
+- **Ilustracje**: edytor wizualny listy źródeł ilustracji (np. „Ryc. 1: …”). To podpisy autorstwa/pochodzenia, a nie upload obrazów.
+
+Nie wpisuj nagłówków „Źródła” i „Ilustracje” w tych polach — Nuxt dodaje je automatycznie. Używaj listy punktowanej; zachowasz dotychczasowy wygląd. Puste pola i sekcje są pomijane.
+
+Migracja `src/utils/migrate-article-footer.js` przenosi rozpoznaną stopkę HTML do pól tylko w szkicach bez istniejących danych stopki. Usuwa z treści szkicu wyłącznie rozpoznany fragment; nie nadpisuje własnych pól i nie publikuje zmian. Nieznane struktury pozostawia bez zmian. Kopia bazy sprzed migracji znajduje się lokalnie w `.backups/`. Stara publikacja nadal korzysta z HTML, a po opublikowaniu szkicu z nowego komponentu. Starszy akapit `.daty_zrodla`, np. ze strony głównej, nie jest automatycznie migrowany.
+
+Po zmianie konfiguracji panelu uruchom ponownie `npm run dev` i odśwież przeglądarkę. Testy migracji: `npm test`.
+
+Opisy dat są edytowalne w sekcji Daty: `firstPublishedLabel` (Opis daty pierwszej publikacji) i `contentUpdatedLabel` (Opis daty aktualizacji). Domyślnie mają dotychczasowe brzmienie. Wpisuj je bez końcowego dwukropka — Nuxt dodaje go automatycznie. Pusty opis oznacza wyświetlenie samej daty. Zmiana opisu wymaga publikacji artykułu, bez przebudowy frontendu.
+
+Przycisk **Zwykły akapit** w pasku edytora treści zmienia wskazany fragment na standardowy akapit i usuwa wyróżnienie wstępu. Zachowuje pogrubienia, kursywę i linki. Wynikiem jest zwykłe `<p>`; wygląd zapewnia dotychczasowy CSS artykułu w Nuxt, bez dodatkowej klasy i nowego arkusza CSS.
+
+## Znak wodny po wstępie
+
+Opcjonalny komponent **Znak wodny** zawiera **Grafikę** (pojedynczy obraz z biblioteki mediów) i **Tekst alternatywny (alt)**. Wybierz lub prześlij obraz i wpisz alt dla konkretnego artykułu. Pusty alt oznacza grafikę dekoracyjną. Aby nie wyświetlać znaku, usuń cały komponent. Nie wstawiaj dodatkowej kopii tej grafiki w edytorze tekstu.
+
+Nuxt umieszcza komponent po pierwszym akapicie ze stylem „Wstęp artykułu”. Jeśli nie ma takiego akapitu, znak trafia po h1 (i istniejącej linii hr), a bez nagłówka — przed treścią. Klasa pozostaje `malyDingir`, więc dotychczasowy CSS nadal kontroluje wygląd.
+
+Migracja `src/utils/migrate-watermarks.js` przenosi tylko rozpoznany mały znak bezpośrednio po wstępie do biblioteki mediów i komponentu w szkicu. Nie zmienia publikacji, nie zastępuje ręcznie ustawionego komponentu i nie usuwa końcowych obrazków klasy `dingir`. Identyczna grafika jest współdzielona w bibliotece mediów; alt jest niezależny dla każdego artykułu. Kopia bazy znajduje się w `.backups/`.
+
+## Znak wodny na końcu artykułu
+
+Drugie opcjonalne pole `footerWatermark` ma etykietę **Znak wodny na końcu artykułu** i korzysta z tego samego komponentu z **Grafiką** i **Tekstem alternatywnym (alt)**. Jest niezależne od znaku po wstępie. Możesz wybrać tę samą grafikę bez ponownego uploadu, ale podać inny alt.
+
+Nuxt wyświetla końcowy znak klasą `dingir` pod blokiem „góra strony”, przed datami. Jeśli linku nie ma, znak pojawi się na końcu treści, przed stopką. Migracja rozpoznaje stary `img.dingir` tylko bezpośrednio po bloku `gora_strony`, przenosi go wyłącznie w szkicu i zachowuje link oraz dalszą treść. Nie wstawiaj dodatkowej kopii obrazu w CKEditorze. Usunięcie komponentu wyłącza końcowy znak.
+
+## Tytuł odnośnika (title)
+
+Formularz wstawiania i edycji odnośnika zawiera opcjonalne pole **Tytuł odnośnika (title)**. Jest dostępne w edytorze treści, źródeł i ilustracji. Zapisuje atrybut `title` w HTML linku; pusty tekst usuwa atrybut. Przy edycji istniejącego odnośnika pole odczytuje zapisany tytuł. Anulowanie nie zmienia treści; zapis można cofnąć. Dotyczy także odnośników na obrazkach. Frontend zachowuje `title` podczas sanitacji.
+
+Rozszerzenie formularza jest w `src/admin/link-title.js` i korzysta z widoków LinkUI z zainstalowanej wersji CKEditora. Przy aktualizacji CKEditora należy ponownie sprawdzić formularz, klawiaturę, zapisywanie i cofanie. Po zmianie kodu panelu zrestartuj `npm run dev` i odśwież panel. Zmiany treści linku publikuj razem z artykułem.

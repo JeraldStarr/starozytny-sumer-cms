@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_article_dates",
+  "info": {
+    "displayName": "Daty"
+  },
+  "attributes": {
+    "firstPublishedLabel": {
+      "type": "string",
+      "default": "Data pierwszej publikacji artykułu"
+    },
+    "firstPublished": {
+      "type": "date"
+    },
+    "contentUpdatedLabel": {
+      "type": "string",
+      "default": "Ostatnia aktualizacja treści"
+    },
+    "contentUpdated": {
+      "type": "date"
+    }
+  }
+}

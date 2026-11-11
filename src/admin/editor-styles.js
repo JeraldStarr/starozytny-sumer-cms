@@ -2,6 +2,17 @@
 export const articleEditorStyles = `
   .ck { --ck-editor-min-height: 500px; }
   .ck.ck-content { line-height: 1.6; overflow-wrap: break-word; }
+  .ck.ck-content hr {
+    border: 1px solid lightgray;
+    height: 0;
+  }
+  .ck.ck-content h1:not(:has(+ hr, + .ck-horizontal-line))::after {
+    content: "";
+    display: block;
+    height: 0;
+    margin: .5rem 0;
+    border: 1px solid lightgray;
+  }
   .ck.ck-content .wstep { font-weight: 600; color: #a67f00; }
   .ck.ck-content .daty_zrodla { font-size: .85em; opacity: .85; }
 

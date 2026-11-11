@@ -463,19 +463,19 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
         }
       >;
     breadcrumbs: Schema.Attribute.Component<'navigation.breadcrumb', true>;
-    breadcrumbsHtml: Schema.Attribute.Text &
-      Schema.Attribute.SetPluginOptions<{
-        'content-manager': {
-          visible: false;
-        };
-        'content-type-builder': {
-          visible: false;
-        };
-      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    dates: Schema.Attribute.Component<'article.dates', false>;
     description: Schema.Attribute.Text;
+    footerWatermark: Schema.Attribute.Component<'article.watermark', false>;
+    illustrationSources: Schema.Attribute.RichText &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor5.CKEditor',
+        {
+          preset: 'articleReferences';
+        }
+      >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -486,10 +486,18 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
     publishedAt: Schema.Attribute.DateTime;
+    sources: Schema.Attribute.RichText &
+      Schema.Attribute.CustomField<
+        'plugin::ckeditor5.CKEditor',
+        {
+          preset: 'articleReferences';
+        }
+      >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    watermark: Schema.Attribute.Component<'article.watermark', false>;
   };
 }
 
