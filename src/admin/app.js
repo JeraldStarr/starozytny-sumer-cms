@@ -3,9 +3,19 @@ import { articleEditorStyles } from './editor-styles';
 import articleStyleDefinitions from './article-style-definitions.json';
 import NormalParagraph from './normal-paragraph';
 import LinkTitle from './link-title';
+import ArticleIllustration from './illustration';
+import withIllustrationDialog from './with-illustration-dialog';
 
 export default {
-  register() {
+  register(app) {
+    // Mount with the editor itself: sidebar injection zones may be unmounted
+    // when Strapi collapses its actions into a drawer on narrower screens.
+    const field = app.customFields.get('plugin::ckeditor5.CKEditor');
+    const loadInput = field.components.Input;
+    field.components.Input = async () => {
+      const module = await loadInput();
+      return { default: withIllustrationDialog(module.default) };
+    };
     setPluginConfig({
       presets: [{
         ...defaultHtmlPreset,
@@ -17,9 +27,23 @@ export default {
           licenseKey: 'GPL',
           language: { ui: 'pl', content: 'pl' },
           placeholder: 'Wpisz treść artykułu…',
-          plugins: [...defaultHtmlPreset.editorConfig.plugins, NormalParagraph, LinkTitle],
+          plugins: [...defaultHtmlPreset.editorConfig.plugins, NormalParagraph, LinkTitle, ArticleIllustration],
+          heading: {
+            ...defaultHtmlPreset.editorConfig.heading,
+            options: defaultHtmlPreset.editorConfig.heading.options.map(option =>
+              option.model === 'heading2'
+                ? { ...option, title: 'Nagłówek sekcji (H2)' }
+                : option
+            ),
+          },
           style: { definitions: articleStyleDefinitions },
-          toolbar: ['heading', 'normalParagraph', 'style', '|', 'bold', 'italic', 'underline', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'strapiMediaLib', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
+          toolbar: ['heading', 'articleIllustration', 'normalParagraph', 'style', '|', 'bold', 'italic', 'underline', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
+          image: {
+            ...defaultHtmlPreset.editorConfig.image,
+            insert: { type: 'block' },
+            styles: { options: [] },
+            toolbar: ['articleIllustration', 'toggleImageCaption'],
+          },
           // Keep the legacy article structure; the frontend sanitizes output.
           htmlSupport: defaultHtmlPreset.editorConfig.htmlSupport,
         },

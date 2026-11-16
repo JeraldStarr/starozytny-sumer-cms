@@ -82,3 +82,18 @@ Nuxt wyświetla końcowy znak klasą `dingir` pod blokiem „góra strony”, pr
 Formularz wstawiania i edycji odnośnika zawiera opcjonalne pole **Tytuł odnośnika (title)**. Jest dostępne w edytorze treści, źródeł i ilustracji. Zapisuje atrybut `title` w HTML linku; pusty tekst usuwa atrybut. Przy edycji istniejącego odnośnika pole odczytuje zapisany tytuł. Anulowanie nie zmienia treści; zapis można cofnąć. Dotyczy także odnośników na obrazkach. Frontend zachowuje `title` podczas sanitacji.
 
 Rozszerzenie formularza jest w `src/admin/link-title.js` i korzysta z widoków LinkUI z zainstalowanej wersji CKEditora. Przy aktualizacji CKEditora należy ponownie sprawdzić formularz, klawiaturę, zapisywanie i cofanie. Po zmianie kodu panelu zrestartuj `npm run dev` i odśwież panel. Zmiany treści linku publikuj razem z artykułem.
+
+Nagłówki sekcji (np. „Czym były Groby Królewskie?”) twórz przez listę nagłówków na pasku: **Nagłówek sekcji (H2)**. Ta opcja generuje zwykłe `<h2>` bez dodatkowych klas; wygląd określa dotychczasowy CSS frontendu.
+
+## Ilustracje wewnątrz treści
+
+Ustaw kursor w miejscu ilustracji i wybierz **Ilustracja** na pasku pola `bodyHtml`.
+Wybierz przygotowaną **miniaturę** z biblioteki mediów oraz opcjonalnie osobny **pełny obraz** do powiększenia. Możesz przesłać pliki w tym samym oknie biblioteki. Miniatura trafia do `img.src`, pełny obraz wyłącznie do odnośnika otwieranego w nowej karcie.
+
+Wybierz rozmiar (Pełna szerokość, Duży, Spory, Średni, Mały, Najmniejszy) oraz niezależnie położenie (bez opływania, po lewej lub po prawej). Wynik zachowuje klasy `Obraz`, `duzyObraz`, `sporyObraz`, `sredniObraz`, `malyObraz`, `najmniejszyObraz` oraz `plywaLewo`/`plywaPrawo`. Szerokości i zachowanie mobilne ustala istniejący `pictures.css` Nuxta; nie powstaje dodatkowy arkusz stylów.
+
+Uzupełnij alt i opcjonalne tytuły. Po zatwierdzeniu wpisz podpis bezpośrednio pod obrazem w edytorze — działa pogrubienie, kursywa i linki. Aby zmienić ustawienia istniejącej ilustracji, zaznacz ją i ponownie wybierz **Ilustracja**. Podpis pozostaje zachowany. Anulowanie formularza nie zmienia treści. Opublikuj artykuł, aby zmiany były widoczne na stronie.
+
+`src/extensions/upload/strapi-server.js` wyłącza generowanie dodatkowych miniatur i formatów responsywnych oraz optymalizację przesyłanych plików. Autor przygotowuje pliki przed wysłaniem; wybór rozmiaru w formularzu zmienia klasę CSS, nie przeskalowuje pliku. Dotychczasowe pliki i wygenerowane wcześniej warianty pozostają zachowane. Nowe obrazy używają dokładnie przesłanych plików.
+
+Formularz: `src/admin/IllustrationDialog.jsx`; integracja modelu i starych klas: `src/admin/illustration.js`. Przy aktualizacji Strapi/CKEditora sprawdź również opakowanie pola w `src/admin/with-illustration-dialog.jsx`.

@@ -6,7 +6,8 @@ export const articleEditorStyles = `
     border: 1px solid lightgray;
     height: 0;
   }
-  .ck.ck-content h1:not(:has(+ hr, + .ck-horizontal-line))::after {
+  .ck.ck-content h1:not(:has(+ hr, + .ck-horizontal-line))::after,
+  .ck.ck-content h2:not(:has(+ hr, + .ck-horizontal-line))::after {
     content: "";
     display: block;
     height: 0;
