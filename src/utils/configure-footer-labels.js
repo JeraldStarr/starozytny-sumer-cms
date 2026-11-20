@@ -2,6 +2,18 @@ async function configureFooterLabels(strapi) {
   const types = strapi.plugin('content-manager').service('content-types');
   const components = strapi.plugin('content-manager').service('components');
   for (const [service, model, labels] of [
+    [types, types.findContentType('api::site-setting.site-setting'), {
+      backToTopLabel: 'Etykieta odnośnika powrotu na górę',
+      headerTitle: 'Tytuł w nagłówku',
+      headerSubtitle: 'Podtytuł w nagłówku',
+      headerPeriod: 'Zakres dat w nagłówku',
+      sitemapLabel: 'Etykieta odnośnika do mapy strony',
+      breadcrumbsLabel: 'Tekst przed ścieżką nawigacji',
+      breadcrumbsAriaLabel: 'Etykieta dostępności ścieżki nawigacji',
+      contactLabel: 'Etykieta odnośnika do kontaktu',
+      sourcesHeading: 'Nagłówek sekcji źródeł',
+      illustrationsHeading: 'Nagłówek sekcji ilustracji',
+    }],
     [types, types.findContentType('api::article.article'), { dates: 'Daty', sources: 'Źródła', illustrationSources: 'Ilustracje', watermark: 'Znak wodny', footerWatermark: 'Znak wodny na końcu artykułu' }],
     [components, components.findComponent('article.dates'), { firstPublishedLabel: 'Opis daty pierwszej publikacji', firstPublished: 'Data pierwszej publikacji artykułu', contentUpdatedLabel: 'Opis daty aktualizacji', contentUpdated: 'Ostatnia aktualizacja treści' }],
     [components, components.findComponent('article.watermark'), { image: 'Grafika', alt: 'Tekst alternatywny (alt)' }],

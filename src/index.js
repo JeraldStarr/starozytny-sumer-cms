@@ -1,5 +1,61 @@
+const settingsUid = 'api::site-setting.site-setting';
+const settingsAttributes = require('./api/site-setting/content-types/site-setting/schema.json').attributes;
+const settingsFields = [
+ 'backToTopLabel',
+ 'headerTitle',
+ 'headerSubtitle',
+ 'headerPeriod',
+ 'sitemapLabel',
+ 'breadcrumbsLabel',
+ 'breadcrumbsAriaLabel',
+ 'contactLabel',
+ 'sourcesHeading',
+ 'illustrationsHeading',
+];
+
+function readPublishedSettings(strapi) {
+ return strapi.documents(settingsUid).findFirst({ status: 'published', fields: settingsFields });
+}
+
 module.exports = {
+ register({ strapi }) {
+  strapi.plugin('graphql').service('extension').use({
+   typeDefs: `
+    type PublicSiteLabels {
+     ${settingsFields.map(field => `${field}: String`).join(' ')}
+    }
+    extend type Query {
+     siteLabels: PublicSiteLabels
+     backToTopLabel: String
+    }
+   `,
+   resolvers: {
+    Query: {
+     siteLabels: () => readPublishedSettings(strapi),
+     async backToTopLabel() {
+      const settings = await readPublishedSettings(strapi);
+      return settings?.backToTopLabel ?? null;
+     },
+    },
+   },
+   resolversConfig: {
+    'Query.siteLabels': { auth: false },
+    'Query.backToTopLabel': { auth: false },
+   },
+  });
+ },
  async bootstrap({ strapi }) {
+  const settings = strapi.documents(settingsUid);
+  if (!await settings.findFirst()) {
+   const data = Object.fromEntries(settingsFields.map(field => [field, settingsAttributes[field].default]));
+   await settings.create({ data, status: 'published' });
+  } else {
+   // Initialize missing values in existing drafts and publications independently.
+   const versions = strapi.db.query(settingsUid);
+   for (const field of settingsFields) {
+    await versions.updateMany({ where: { [field]: { $null: true } }, data: { [field]: settingsAttributes[field].default } });
+   }
+  }
   await require('./utils/migrate-article-footer').migrateArticleFooters(strapi);
   await require('./utils/configure-footer-labels').configureFooterLabels(strapi);
   // Local migration only: never overwrite an existing homepage or publish its drafts.

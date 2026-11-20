@@ -1,0 +1,64 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Ustawienia serwisu"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "backToTopLabel": {
+      "type": "string",
+      "required": true,
+      "default": "góra strony"
+    },
+    "headerTitle": {
+      "type": "string",
+      "required": true,
+      "default": "Starożytny Sumer"
+    },
+    "headerSubtitle": {
+      "type": "string",
+      "required": true,
+      "default": "Strona o cywilizacji Sumerów"
+    },
+    "headerPeriod": {
+      "type": "string",
+      "required": true,
+      "default": "ok. 3750-2004 p.n.e."
+    },
+    "sitemapLabel": {
+      "type": "string",
+      "required": true,
+      "default": "mapa strony"
+    },
+    "breadcrumbsLabel": {
+      "type": "string",
+      "required": true,
+      "default": "tutaj jesteś:"
+    },
+    "breadcrumbsAriaLabel": {
+      "type": "string",
+      "required": true,
+      "default": "Ścieżka nawigacji"
+    },
+    "contactLabel": {
+      "type": "string",
+      "required": true,
+      "default": "kontakt"
+    },
+    "sourcesHeading": {
+      "type": "string",
+      "required": true,
+      "default": "Źródła"
+    },
+    "illustrationsHeading": {
+      "type": "string",
+      "required": true,
+      "default": "Ilustracje"
+    }
+  }
+}
