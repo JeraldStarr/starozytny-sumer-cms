@@ -31,8 +31,8 @@ export default {
           heading: {
             ...defaultHtmlPreset.editorConfig.heading,
             options: defaultHtmlPreset.editorConfig.heading.options.map(option =>
-              option.model === 'heading2'
-                ? { ...option, title: 'Nagłówek sekcji (H2)' }
+              ['h2', 'h3'].includes(option.view)
+                ? { ...option, title: `Nagłówek sekcji (${option.view.toUpperCase()})` }
                 : option
             ),
           },
