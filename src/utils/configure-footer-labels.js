@@ -13,6 +13,7 @@ async function configureFooterLabels(strapi) {
       contactLabel: 'Etykieta odnośnika do kontaktu',
       sourcesHeading: 'Nagłówek sekcji źródeł',
       illustrationsHeading: 'Nagłówek sekcji ilustracji',
+      illustrationImageTitle: 'Globalny opis obrazka (title)',
     }],
     [types, types.findContentType('api::article.article'), { dates: 'Daty', sources: 'Źródła', illustrationSources: 'Ilustracje', watermark: 'Znak wodny', footerWatermark: 'Znak wodny na końcu artykułu' }],
     [components, components.findComponent('article.dates'), { firstPublishedLabel: 'Opis daty pierwszej publikacji', firstPublished: 'Data pierwszej publikacji artykułu', contentUpdatedLabel: 'Opis daty aktualizacji', contentUpdated: 'Ostatnia aktualizacja treści' }],

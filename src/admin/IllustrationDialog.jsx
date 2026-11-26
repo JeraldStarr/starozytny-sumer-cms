@@ -82,7 +82,6 @@ export default function IllustrationDialog() {
           <label>Położenie<select value={values.position} onChange={event => change('position', event.target.value)}>{IMAGE_POSITIONS.map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
           <label>Tekst alternatywny (alt)<input value={values.alt} onChange={event => change('alt', event.target.value)} /></label>
           <label>Opis odnośnika do powiększenia (title)<input value={values.linkTitle} onChange={event => change('linkTitle', event.target.value)} /></label>
-          <label>Opis obrazka (title, opcjonalny)<input value={values.imageTitle} placeholder="Przy powiększeniu: Proszę kliknąć, aby wyświetlić w powiększeniu" onChange={event => change('imageTitle', event.target.value)} /></label>
           <p>Podpis wpisz bezpośrednio pod ilustracją w edytorze. Możesz go pogrubiać, pochylać i dodawać odnośniki.</p>
           {error && <p role="alert">{error}</p>}
           </Fields>

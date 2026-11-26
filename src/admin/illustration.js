@@ -22,7 +22,6 @@ export function mapLegacyFigures(html, editing) {
 }
 export function readIllustration(image) {
   const figure = image?.getAttribute('htmlFigureAttributes') || {};
-  const img = image?.getAttribute('htmlImgAttributes')?.attributes || {};
   const link = image?.getAttribute('htmlLinkAttributes')?.attributes || {};
   return {
     thumbnail: image ? { url: image.getAttribute('src'), name: 'Obecna miniatura' } : null,
@@ -30,7 +29,6 @@ export function readIllustration(image) {
     size: (figure.classes || []).find(name => sizeClasses.includes(name)) || 'sredniObraz',
     position: (figure.classes || []).find(name => positionClasses.includes(name)) || '',
     alt: image?.getAttribute('alt') || '',
-    imageTitle: img.title || '',
     linkTitle: link.title || '',
   };
 }
@@ -58,9 +56,7 @@ export function applyIllustration(editor, values, selectedImage = null, selectio
     writer.setAttribute('htmlFigureAttributes', { ...figure, classes, styles }, image);
     const img = image.getAttribute('htmlImgAttributes') || {};
     const imgAttributes = { ...img.attributes };
-    if (values.imageTitle) imgAttributes.title = values.imageTitle;
-    else if (values.full) imgAttributes.title = 'Proszę kliknąć, aby wyświetlić w powiększeniu';
-    else delete imgAttributes.title;
+    delete imgAttributes.title;
     writer.setAttribute('htmlImgAttributes', { ...img, attributes: imgAttributes }, image);
     if (values.full) {
       writer.setAttribute('linkHref', values.full.url, image);

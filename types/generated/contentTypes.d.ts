@@ -536,6 +536,9 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
     headerTitle: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'Staro\u017Cytny Sumer'>;
+    illustrationImageTitle: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Prosz\u0119 klikn\u0105\u0107, aby wy\u015Bwietli\u0107 w powi\u0119kszeniu'>;
     illustrationsHeading: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'Ilustracje'>;

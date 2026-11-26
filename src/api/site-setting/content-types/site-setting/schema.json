@@ -55,6 +55,11 @@
       "required": true,
       "default": "Źródła"
     },
+    "illustrationImageTitle": {
+      "type": "string",
+      "required": true,
+      "default": "Proszę kliknąć, aby wyświetlić w powiększeniu"
+    },
     "illustrationsHeading": {
       "type": "string",
       "required": true,

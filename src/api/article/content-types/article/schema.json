@@ -9,6 +9,7 @@
   "options": {
     "draftAndPublish": true
   },
+  "pluginOptions": {},
   "attributes": {
     "title": {
       "type": "string",
@@ -33,13 +34,13 @@
     },
     "breadcrumbs": {
       "type": "component",
-      "repeatable": true,
-      "component": "navigation.breadcrumb"
+      "component": "navigation.breadcrumb",
+      "repeatable": true
     },
     "dates": {
       "type": "component",
-      "repeatable": false,
-      "component": "article.dates"
+      "component": "article.dates",
+      "repeatable": false
     },
     "sources": {
       "type": "customField",
@@ -57,13 +58,13 @@
     },
     "watermark": {
       "type": "component",
-      "repeatable": false,
-      "component": "article.watermark"
+      "component": "article.watermark",
+      "repeatable": false
     },
     "footerWatermark": {
       "type": "component",
-      "repeatable": false,
-      "component": "article.watermark"
+      "component": "article.watermark",
+      "repeatable": false
     }
   }
 }

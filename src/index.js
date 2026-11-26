@@ -11,6 +11,7 @@ const settingsFields = [
  'contactLabel',
  'sourcesHeading',
  'illustrationsHeading',
+ 'illustrationImageTitle',
 ];
 
 function readPublishedSettings(strapi) {
