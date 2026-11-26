@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_navigation_menu_items_4",
+  "info": {
+    "displayName": "Pozycja menu · poziom 4"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

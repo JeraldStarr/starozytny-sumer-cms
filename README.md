@@ -19,6 +19,12 @@ Artykuł ma pola title, path (pełny dawny URL), description, bodyHtml (edytor C
 
 Produkcja: `npm run build`, potem `npm start`. PostgreSQL: DATABASE_CLIENT=postgres oraz DATABASE_HOST, DATABASE_PORT, DATABASE_NAME, DATABASE_USERNAME, DATABASE_PASSWORD, DATABASE_SSL. Nigdy nie commituj .env ani bazy.
 
+## Menu główne
+
+Menu edytuj w panelu Strapi w **Menedżer treści → Typy pojedyncze → Menu główne**. Dodawaj pozycje w polu `items`, a podmenu w polu `children`. Kolejność na stronie odpowiada kolejności w panelu. Menu obsługuje cztery poziomy, ścieżki lokalne zaczynające się od `/` i pełne adresy HTTP lub HTTPS.
+
+Przy pierwszym uruchomieniu z nowym modelem Strapi tworzy i publikuje menu z pliku `seed/main-menu.json`. Kolejne uruchomienia zachowują istniejący dokument. Po edycji opublikuj menu. Zmiany będą widoczne po odświeżeniu strony.
+
 ## Uruchomienie w przygotowanym środowisku
 
 W tym katalogu wykonaj `./run-local.sh`. Dołączona, ignorowana przez Git kopia Node.js 24 znajduje się w `.runtime/`. Po sklonowaniu repozytorium na innym komputerze zainstaluj Node.js 24 i użyj `npm ci` oraz `npm run dev`.
@@ -29,7 +35,7 @@ Pole `bodyHtml` korzysta z CKEditor 5 (lokalna integracja `@_sh/strapi-plugin-ck
 
 Integracja używa otwartoźródłowego CKEditora z konfiguracją `licenseKey: 'GPL'`, bez klucza trial, zewnętrznego CDN i funkcji premium. Przy dystrybucji edytora obowiązują warunki licencji CKEditora; samej instalacji nie towarzyszy abonament.
 
-`breadcrumbs` to jedyne pole nawigacji: lista pozycji z nazwą (`label`) i opcjonalnym lokalnym adresem (`href`). Ostatnia pozycja zwykle nie ma adresu. Nawigację edytuj i publikuj razem z artykułem.
+`breadcrumbs` to pole nawigacji powiązane z artykułem: lista pozycji z nazwą (`label`) i opcjonalnym lokalnym adresem (`href`). Ostatnia pozycja zwykle nie ma adresu. Nawigację edytuj i publikuj razem z artykułem.
 
 Ilustracje starego Ur są skopiowane do `public/grafika` na potrzeby podglądu CMS. Nowe obrazy wybieraj z biblioteki mediów. Na produkcji skonfiguruj publiczny adres mediów po stronie Nuxta (`NUXT_STRAPI_MEDIA_URL`).
 

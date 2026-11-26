@@ -1,3 +1,4 @@
+const { mainMenuUid, readPublishedMenu, seedMainMenu } = require('./utils/main-menu');
 const settingsUid = 'api::site-setting.site-setting';
 const settingsAttributes = require('./api/site-setting/content-types/site-setting/schema.json').attributes;
 const settingsFields = [
@@ -20,18 +21,30 @@ function readPublishedSettings(strapi) {
 
 module.exports = {
  register({ strapi }) {
-  strapi.plugin('graphql').service('extension').use({
+  const extension = strapi.plugin('graphql').service('extension');
+  extension.shadowCRUD(mainMenuUid).disable();
+  extension.use({
    typeDefs: `
     type PublicSiteLabels {
      ${settingsFields.map(field => `${field}: String`).join(' ')}
     }
+    type PublicMenuItem {
+     name: String
+     url: String
+     children: [PublicMenuItem!]!
+    }
     extend type Query {
+     mainMenu: [PublicMenuItem!]
      siteLabels: PublicSiteLabels
      backToTopLabel: String
     }
    `,
    resolvers: {
+    PublicMenuItem: {
+     children: item => item.children ?? [],
+    },
     Query: {
+     mainMenu: () => readPublishedMenu(strapi),
      siteLabels: () => readPublishedSettings(strapi),
      async backToTopLabel() {
       const settings = await readPublishedSettings(strapi);
@@ -40,12 +53,14 @@ module.exports = {
     },
    },
    resolversConfig: {
+    'Query.mainMenu': { auth: false },
     'Query.siteLabels': { auth: false },
     'Query.backToTopLabel': { auth: false },
    },
   });
  },
  async bootstrap({ strapi }) {
+  await seedMainMenu(strapi);
   const settings = strapi.documents(settingsUid);
   if (!await settings.findFirst()) {
    const data = Object.fromEntries(settingsFields.map(field => [field, settingsAttributes[field].default]));

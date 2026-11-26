@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_navigation_menu_items_2",
+  "info": {
+    "displayName": "Pozycja menu · poziom 2"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "children": {
+      "type": "component",
+      "repeatable": true,
+      "component": "navigation.menu-item-3"
+    }
+  }
+}
