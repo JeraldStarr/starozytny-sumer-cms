@@ -5,6 +5,7 @@ import NormalParagraph from './normal-paragraph';
 import LinkTitle from './link-title';
 import ArticleIllustration from './illustration';
 import InsertNote from './insert-note';
+import ArticleToc from './article-toc';
 import withIllustrationDialog from './with-illustration-dialog';
 
 export default {
@@ -28,7 +29,7 @@ export default {
           licenseKey: 'GPL',
           language: { ui: 'pl', content: 'pl' },
           placeholder: 'Wpisz treść artykułu…',
-          plugins: [...defaultHtmlPreset.editorConfig.plugins, NormalParagraph, LinkTitle, ArticleIllustration, InsertNote],
+          plugins: [...defaultHtmlPreset.editorConfig.plugins, NormalParagraph, LinkTitle, ArticleIllustration, InsertNote, ArticleToc],
           heading: {
             ...defaultHtmlPreset.editorConfig.heading,
             options: defaultHtmlPreset.editorConfig.heading.options.map(option =>
@@ -38,7 +39,7 @@ export default {
             ),
           },
           style: { definitions: articleStyleDefinitions },
-          toolbar: ['heading', 'articleIllustration', 'insertNote', 'removeNote', 'normalParagraph', 'style', '|', 'bold', 'italic', 'underline', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
+          toolbar: ['heading', 'articleIllustration', 'articleToc', 'insertNote', 'removeNote', 'normalParagraph', 'style', '|', 'bold', 'italic', 'underline', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
           image: {
             ...defaultHtmlPreset.editorConfig.image,
             insert: { type: 'block' },

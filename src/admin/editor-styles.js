@@ -1,6 +1,16 @@
 // Preview-only rules: never imported by Nuxt or written into article HTML.
 export const articleEditorStyles = `
   .ck { --ck-editor-min-height: 500px; }
+  .article-toc-dialog .ck-dialog__content {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    width: min(28rem, 80vw);
+    max-height: 55vh;
+    overflow-y: auto;
+  }
+  .article-toc-dialog input.ck-input { width: 100%; }
+
   .ck.ck-content { line-height: 1.6; overflow-wrap: break-word; }
   .ck.ck-content hr {
     border: 1px solid lightgray;
@@ -73,6 +83,7 @@ export const articleEditorStyles = `
     margin-right: 0;
   }
 
+  .ck.ck-content .article-toc,
   .ck.ck-content .notes,
   .ck.ck-content .notes_right,
   .ck.ck-content .quote {
