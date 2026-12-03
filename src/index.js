@@ -1,3 +1,4 @@
+const { sidebarUid, readPublishedSidebar, migrateSidebarImages, seedSidebar } = require('./utils/sidebar');
 const { mainMenuUid, readPublishedMenu, seedMainMenu } = require('./utils/main-menu');
 const settingsUid = 'api::site-setting.site-setting';
 const settingsAttributes = require('./api/site-setting/content-types/site-setting/schema.json').attributes;
@@ -21,8 +22,10 @@ function readPublishedSettings(strapi) {
 
 module.exports = {
  register({ strapi }) {
+  strapi.hook('strapi::content-types.beforeSync').register(() => migrateSidebarImages(strapi));
   const extension = strapi.plugin('graphql').service('extension');
   extension.shadowCRUD(mainMenuUid).disable();
+  extension.shadowCRUD(sidebarUid).disable();
   extension.use({
    typeDefs: `
     type PublicSiteLabels {
@@ -33,7 +36,30 @@ module.exports = {
      url: String
      children: [PublicMenuItem!]!
     }
+    type SidebarImage {
+     url: String
+     alternativeText: String
+    }
+    type SidebarWatermark {
+     image: SidebarImage
+     imageAlt: String
+    }
+    type SidebarEntry {
+     title: String!
+     url: String!
+     date: String
+     excerpt: String
+     image: SidebarImage
+     imageAlt: String
+    }
+    type PublicSidebar {
+     watermark: SidebarWatermark
+     news: [SidebarEntry!]
+     recentlyUpdated: [SidebarEntry!]
+     mostVisited: [SidebarEntry!]
+    }
     extend type Query {
+     sidebar: PublicSidebar
      mainMenu: [PublicMenuItem!]
      siteLabels: PublicSiteLabels
      backToTopLabel: String
@@ -44,6 +70,7 @@ module.exports = {
      children: item => item.children ?? [],
     },
     Query: {
+     sidebar: () => readPublishedSidebar(strapi),
      mainMenu: () => readPublishedMenu(strapi),
      siteLabels: () => readPublishedSettings(strapi),
      async backToTopLabel() {
@@ -53,6 +80,7 @@ module.exports = {
     },
    },
    resolversConfig: {
+    'Query.sidebar': { auth: false },
     'Query.mainMenu': { auth: false },
     'Query.siteLabels': { auth: false },
     'Query.backToTopLabel': { auth: false },
@@ -61,6 +89,7 @@ module.exports = {
  },
  async bootstrap({ strapi }) {
   await seedMainMenu(strapi);
+  await seedSidebar(strapi);
   const settings = strapi.documents(settingsUid);
   if (!await settings.findFirst()) {
    const data = Object.fromEntries(settingsFields.map(field => [field, settingsAttributes[field].default]));

@@ -25,7 +25,7 @@ function extractFooterWatermark(html) {
   const link = links.at(-1);
   return link ? extractImageFollowing(html, link.index + link[0].length, 'dingir') : null;
 }
-async function findOrUploadImage(strapi, legacy) {
+async function findOrUploadImage(strapi, legacy, prefix = 'znak-wodny') {
   if (!/^\/?grafika\//.test(legacy.src)) return null;
   const publicDir = path.resolve(strapi.dirs.static.public);
   const filepath = path.resolve(publicDir, legacy.src.replace(/^\//,''));
@@ -35,7 +35,7 @@ async function findOrUploadImage(strapi, legacy) {
   const extension = path.extname(filepath).toLowerCase();
   const mimetype = {'.gif':'image/gif','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[extension];
   if (!mimetype) return null;
-  const name = 'znak-wodny-' + crypto.createHash('sha256').update(bytes).digest('hex').slice(0,16) + extension;
+  const name = prefix + '-' + crypto.createHash('sha256').update(bytes).digest('hex').slice(0,16) + extension;
   let image = await strapi.db.query('plugin::upload.file').findOne({where:{name}});
   if (!image) [image] = await strapi.plugin('upload').service('upload').upload({data:{fileInfo:{name,alternativeText:legacy.alt}},files:{filepath,originalFilename:name,mimetype,size:bytes.length}});
   return image;
@@ -58,4 +58,4 @@ async function migrateWatermarks(strapi) {
     if (Object.keys(data).length) await service.update({documentId:draft.documentId,data:{...data,bodyHtml}});
   }
 }
-module.exports = { extractWatermark, extractFooterWatermark, migrateWatermarks };
+module.exports = { findOrUploadImage, extractWatermark, extractFooterWatermark, migrateWatermarks };

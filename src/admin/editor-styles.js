@@ -9,7 +9,8 @@ export const articleEditorStyles = `
     max-height: 55vh;
     overflow-y: auto;
   }
-  .article-toc-dialog input.ck-input { width: 100%; }
+  .article-toc-dialog input.ck-input,
+  .article-toc-dialog select.ck-input { width: 100%; }
 
   .ck.ck-content { line-height: 1.6; overflow-wrap: break-word; }
   .ck.ck-content hr {

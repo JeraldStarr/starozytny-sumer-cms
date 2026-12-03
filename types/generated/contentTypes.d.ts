@@ -529,6 +529,37 @@ export interface ApiMainMenuMainMenu extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiSidebarSidebar extends Struct.SingleTypeSchema {
+  collectionName: 'sidebars';
+  info: {
+    displayName: 'Panel boczny';
+    pluralName: 'sidebars';
+    singularName: 'sidebar';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::sidebar.sidebar'
+    > &
+      Schema.Attribute.Private;
+    mostVisited: Schema.Attribute.Component<'sidebar.entry', true>;
+    news: Schema.Attribute.Component<'sidebar.entry', true>;
+    publishedAt: Schema.Attribute.DateTime;
+    recentlyUpdated: Schema.Attribute.Component<'sidebar.entry', true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    watermark: Schema.Attribute.Component<'sidebar.watermark', false>;
+  };
+}
+
 export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
   collectionName: 'site_settings';
   info: {
@@ -1102,6 +1133,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::article.article': ApiArticleArticle;
       'api::main-menu.main-menu': ApiMainMenuMainMenu;
+      'api::sidebar.sidebar': ApiSidebarSidebar;
       'api::site-setting.site-setting': ApiSiteSettingSiteSetting;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

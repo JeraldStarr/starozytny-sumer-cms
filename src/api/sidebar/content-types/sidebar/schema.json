@@ -1,0 +1,35 @@
+{
+  "kind": "singleType",
+  "collectionName": "sidebars",
+  "info": {
+    "singularName": "sidebar",
+    "pluralName": "sidebars",
+    "displayName": "Panel boczny"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "watermark": {
+      "type": "component",
+      "component": "sidebar.watermark",
+      "repeatable": false
+    },
+    "news": {
+      "type": "component",
+      "component": "sidebar.entry",
+      "repeatable": true
+    },
+    "recentlyUpdated": {
+      "type": "component",
+      "component": "sidebar.entry",
+      "repeatable": true
+    },
+    "mostVisited": {
+      "type": "component",
+      "component": "sidebar.entry",
+      "repeatable": true
+    }
+  }
+}

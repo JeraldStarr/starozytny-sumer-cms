@@ -84,6 +84,32 @@ export interface NavigationMenuItem4 extends Struct.ComponentSchema {
   };
 }
 
+export interface SidebarEntry extends Struct.ComponentSchema {
+  collectionName: 'components_sidebar_entries';
+  info: {
+    displayName: 'Wpis panelu';
+  };
+  attributes: {
+    date: Schema.Attribute.Date;
+    excerpt: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SidebarWatermark extends Struct.ComponentSchema {
+  collectionName: 'components_sidebar_watermarks';
+  info: {
+    displayName: 'Ozdoba panelu';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images'>;
+    imageAlt: Schema.Attribute.String;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -94,6 +120,8 @@ declare module '@strapi/strapi' {
       'navigation.menu-item-2': NavigationMenuItem2;
       'navigation.menu-item-3': NavigationMenuItem3;
       'navigation.menu-item-4': NavigationMenuItem4;
+      'sidebar.entry': SidebarEntry;
+      'sidebar.watermark': SidebarWatermark;
     }
   }
 }

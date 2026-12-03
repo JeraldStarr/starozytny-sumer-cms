@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sidebar_watermarks",
+  "info": {
+    "displayName": "Ozdoba panelu"
+  },
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageAlt": {
+      "type": "string"
+    }
+  }
+}

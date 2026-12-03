@@ -1,0 +1,83 @@
+{
+  "watermark": {
+    "imageAlt": "Enlil",
+    "asset": "/grafika/zdjecia/enlil_wizerunek.gif"
+  },
+  "news": [
+    {
+      "title": "Enmerkar i Pan Aratty",
+      "url": "/podstrony/podstrony_poziom_1_podania/enmerkar_i_pan_aratty.html",
+      "excerpt": "Największym problemem pozostaje charakter samego źródła. Enmerkar i pan Aratty nie jest opisem geograficznym ani relacją...",
+      "imageAlt": "Tabliczka z eposem Enmerkar i Pan Aratty",
+      "date": "2026-11-17",
+      "asset": "/grafika/ikonka/enmerkar_i_pan_aratty.png"
+    },
+    {
+      "title": "Ningal",
+      "url": "/podstrony/podstrony_poziom_1_bogowie/ningal.html",
+      "excerpt": "Kult Ningal był związany z okręgiem sakralnym w północnej części Ur, stanowiącym najważniejszą część...",
+      "imageAlt": "Pismo",
+      "date": "2026-09-30",
+      "asset": "/grafika/ikonka/ikonka_standardowa.gif"
+    },
+    {
+      "title": "Stela Sępów",
+      "url": "/podstrony/podstrony_poziom_1_sztuka/poziom_2/relief/stela_sepow.html",
+      "excerpt": "Powierzchowny obserwator zadowoli się tym, że ponad tarczami widać dziewięć głów w hełmach. Jednakże niżej znajdują się tylko cztery tarcze, ale za to ...",
+      "imageAlt": "Pismo",
+      "date": "2021-06-06",
+      "asset": "/grafika/ikonka/stela_sepow.png"
+    },
+    {
+      "title": "Puzer-Mama",
+      "url": "/podstrony/podstrony-historia/krolowie/puzer-mama.html",
+      "excerpt": "Przejął kontrolę na miastem za panowania Szar-kali-szarriego z dynastii akadyjskiej. W inskrypcji królewskiej Puzer-Mama otrzymuje różne dary od bogów ...",
+      "imageAlt": "Utuhengal",
+      "date": "2021-02-13",
+      "asset": "/grafika/ikonka/ikonka_standardowa.gif"
+    }
+  ],
+  "recentlyUpdated": [
+    {
+      "title": "Groby królewskie",
+      "url": "/podstrony/podstrony_poziom_1/krolewskie_grob_ur.html",
+      "excerpt": "Złożenie zmarłych i wyposażenia nie kończyło ceremonii. Szyb grobowy stopniowo zasypywano, a proces ten mógł być wielokrotnie przerywany ...",
+      "imageAlt": "Przekrój grobów królewskich",
+      "date": "2026-11-02",
+      "asset": "/grafika/ikonka/groby_krolewskie.jpg"
+    },
+    {
+      "title": "Ur",
+      "url": "/podstrony/podstrony_poziom_1_miasta/ur.html",
+      "excerpt": "Ur powstało w okresie Ubajd, prawdopodobnie pod koniec VI tysiąclecia p.n.e. Z niewielkiej osady stopniowo przekształciło się w ...",
+      "imageAlt": "Miasto Ur",
+      "date": "2026-09-17",
+      "asset": "/grafika/ikonka/ur.gif"
+    },
+    {
+      "title": "Płaskorzeźba",
+      "url": "/podstrony/podstrony_poziom_1_sztuka/plaskorzezba.html",
+      "excerpt": "Reliefy są bardzo dobrym źródłem informacji nie tylko o sztuce, ale również i o życiu Sumerów. Patrząc na płaskorzeźbione przedstawienia odbiorca nie gubi się w nieznanych szczegółach religii ...",
+      "imageAlt": "Sumeryjska lista królów",
+      "date": "2021-06-06",
+      "asset": "/grafika/ikonka/plaskorzezba.gif"
+    },
+    {
+      "title": "Sumeryjska lista królów",
+      "url": "/podstrony/podstrony_poziom_1_podania/sumeryjska_lista_krolow.html",
+      "excerpt": "Nie ma żadnego powodu, żeby ufać informacjom zawartym w tym dokumencie. Nie da się według Sumeryjskiej listy królów zrekonstruować chronologii władców sumeryjskich ...",
+      "imageAlt": "Sumeryjskie miasto Ur",
+      "date": "2021-04-28",
+      "asset": "/grafika/ikonka/sumeryjska_lista_krolow.gif"
+    }
+  ],
+  "mostVisited": [
+    {
+      "title": "Sumeryjscy bogowie",
+      "url": "/podstrony/bogowie.html",
+      "excerpt": "Nadrzędne siły miały charakter niepoznawalny, a ich źródło pozostawało niewyjaśnione ...",
+      "imageAlt": "Bogowie na odcisku pieczęci",
+      "asset": "/grafika/ikonka/bogowie.gif"
+    }
+  ]
+}

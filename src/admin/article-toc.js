@@ -23,6 +23,24 @@ function editLabels(editor, block) {
     fields.push({ key, input });
   }
 
+  const position = new View(locale);
+  position.setTemplate({
+    tag: 'label',
+    children: ['Położenie spisu treści', {
+      tag: 'select',
+      attributes: { class: 'ck ck-input' },
+      children: [
+        { tag: 'option', attributes: { value: 'right' }, children: ['Prawa'] },
+        { tag: 'option', attributes: { value: 'left' }, children: ['Lewa'] },
+      ],
+    }],
+  });
+  const selectPosition = () => position.element.querySelector('select');
+  position.focus = () => selectPosition().focus();
+  position.on('render', () => {
+    selectPosition().value = block.getAttribute('tocPosition') || 'right';
+  });
+
   const description = new View(locale);
   description.setTemplate({
     tag: 'p',
@@ -30,7 +48,7 @@ function editLabels(editor, block) {
       ? 'Puste pole używa tekstu nagłówka.'
       : 'Dodaj nagłówki H2, aby ustawić etykiety spisu treści.'],
   });
-  const content = [description, ...fields.map(({ input }) => input)];
+  const content = [position, description, ...fields.map(({ input }) => input)];
 
   dialog.show({
     id: 'articleTocLabels',
@@ -49,6 +67,8 @@ function editLabels(editor, block) {
           );
           if (!editor.isReadOnly && block.root.rootName !== '$graveyard') {
             model.change(writer => {
+              if (selectPosition().value === 'left') writer.setAttribute('tocPosition', 'left', block);
+              else writer.removeAttribute('tocPosition', block);
               if (Object.keys(labels).length) writer.setAttribute('tocLabels', JSON.stringify(labels), block);
               else writer.removeAttribute('tocLabels', block);
             });
@@ -73,7 +93,7 @@ export default class ArticleToc extends Plugin {
     model.schema.register('articleToc', {
       inheritAllFrom: '$blockObject',
       allowIn: '$root',
-      allowAttributes: ['tocLabels'],
+      allowAttributes: ['tocLabels', 'tocPosition'],
     });
 
     conversion.for('upcast').elementToElement({
@@ -93,7 +113,12 @@ export default class ArticleToc extends Plugin {
         if (element.hasAttribute('data-toc-labels')) {
           consumable.consume(element, { attributes: ['data-toc-labels'] });
         }
-        return writer.createElement('articleToc', labels ? { tocLabels: labels } : {});
+        const attributes = labels ? { tocLabels: labels } : {};
+        if (element.hasAttribute('data-toc-position')) {
+          consumable.consume(element, { attributes: ['data-toc-position'] });
+          if (element.getAttribute('data-toc-position') === 'left') attributes.tocPosition = 'left';
+        }
+        return writer.createElement('articleToc', attributes);
       },
       converterPriority: 'high',
     });
@@ -104,6 +129,10 @@ export default class ArticleToc extends Plugin {
     conversion.for('dataDowncast').attributeToAttribute({
       model: { name: 'articleToc', key: 'tocLabels' },
       view: 'data-toc-labels',
+    });
+    conversion.for('dataDowncast').attributeToAttribute({
+      model: { name: 'articleToc', key: 'tocPosition' },
+      view: 'data-toc-position',
     });
     conversion.for('editingDowncast').elementToElement({
       model: 'articleToc',
