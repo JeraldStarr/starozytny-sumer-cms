@@ -90,6 +90,16 @@ module.exports = {
  async bootstrap({ strapi }) {
   await seedMainMenu(strapi);
   await seedSidebar(strapi);
+  const contentTypes = strapi.plugin('content-manager').service('content-types');
+  for (const model of contentTypes.findDisplayedContentTypes()) {
+   if (model.kind !== 'singleType') continue;
+   const config = await contentTypes.findConfiguration(model);
+   // The edit view uses the single type's display name when mainField is id.
+   if (config.settings.mainField !== 'id') {
+    config.settings.mainField = 'id';
+    await contentTypes.updateConfiguration(model, config);
+   }
+  }
   const settings = strapi.documents(settingsUid);
   if (!await settings.findFirst()) {
    const data = Object.fromEntries(settingsFields.map(field => [field, settingsAttributes[field].default]));

@@ -9,11 +9,12 @@
   "options": {
     "draftAndPublish": true
   },
+  "pluginOptions": {},
   "attributes": {
     "items": {
       "type": "component",
-      "repeatable": true,
-      "component": "navigation.menu-item-1"
+      "component": "navigation.menu-item-1",
+      "repeatable": true
     }
   }
 }
