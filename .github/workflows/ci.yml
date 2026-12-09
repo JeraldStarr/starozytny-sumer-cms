@@ -30,7 +30,7 @@ jobs:
         run: npm test
 
   docker-build:
-    name: Build Docker image
+    name: Build and verify Docker image
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: test
@@ -47,6 +47,92 @@ jobs:
         with:
           context: .
           push: false
+          load: true
           tags: starozytny-sumer-cms:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Create test network
+        run: docker network create cms-ci
+
+      - name: Start PostgreSQL
+        run: |
+          docker run -d \
+            --name ci-postgres \
+            --network cms-ci \
+            -e POSTGRES_DB=strapi_ci \
+            -e POSTGRES_USER=strapi_ci \
+            -e POSTGRES_PASSWORD=ci-test-password \
+            postgres:17
+
+      - name: Wait for PostgreSQL
+        run: |
+          for i in $(seq 1 30); do
+            if docker exec ci-postgres \
+              pg_isready -h 127.0.0.1 \
+              -U strapi_ci -d strapi_ci; then
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "PostgreSQL failed to start"
+          exit 1
+
+      - name: Start Strapi container
+        run: |
+          docker run -d \
+            --name ci-strapi \
+            --network cms-ci \
+            -p 127.0.0.1:1337:1337 \
+            -e NODE_ENV=production \
+            -e HOST=0.0.0.0 \
+            -e PORT=1337 \
+            -e DATABASE_CLIENT=postgres \
+            -e DATABASE_HOST=ci-postgres \
+            -e DATABASE_PORT=5432 \
+            -e DATABASE_NAME=strapi_ci \
+            -e DATABASE_USERNAME=strapi_ci \
+            -e DATABASE_PASSWORD=ci-test-password \
+            -e DATABASE_SSL=false \
+            -e SEED_HOME=false \
+            -e SEED_UR=false \
+            -e APP_KEYS="$(openssl rand -hex 32),$(openssl rand -hex 32)" \
+            -e ADMIN_JWT_SECRET="$(openssl rand -hex 32)" \
+            -e API_TOKEN_SALT="$(openssl rand -hex 32)" \
+            -e TRANSFER_TOKEN_SALT="$(openssl rand -hex 32)" \
+            -e ENCRYPTION_KEY="$(openssl rand -hex 32)" \
+            -e JWT_SECRET="$(openssl rand -hex 32)" \
+            starozytny-sumer-cms:ci
+
+      - name: Verify Strapi health
+        run: |
+          for i in $(seq 1 60); do
+            if [ "$(docker inspect -f '{{.State.Running}}' ci-strapi)" != "true" ]; then
+              echo "Strapi container stopped unexpectedly"
+              exit 1
+            fi
+
+            if curl --fail --silent --max-time 5 \
+              http://127.0.0.1:1337/_health > /dev/null; then
+              echo "Strapi is healthy"
+              exit 0
+            fi
+
+            sleep 3
+          done
+
+          echo "Strapi failed to become healthy"
+          exit 1
+
+      - name: Print container logs on failure
+        if: failure()
+        run: |
+          docker logs ci-postgres || true
+          docker logs ci-strapi || true
+
+      - name: Cleanup test environment
+        if: always()
+        run: |
+          docker rm -f ci-strapi ci-postgres || true
+          docker network rm cms-ci || true
