@@ -39,7 +39,7 @@ export default {
             ),
           },
           style: { definitions: articleStyleDefinitions },
-          toolbar: ['heading', 'articleIllustration', 'articleToc', 'insertNote', 'removeNote', 'normalParagraph', 'style', '|', 'bold', 'italic', 'underline', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
+          toolbar: ['heading', 'articleIllustration', 'articleToc', 'insertNote', 'removeNote', 'normalParagraph', 'style', '|', 'fontSize', 'bold', 'italic', 'underline', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
           image: {
             ...defaultHtmlPreset.editorConfig.image,
             insert: { type: 'block' },
