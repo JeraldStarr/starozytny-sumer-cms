@@ -103,3 +103,11 @@ Uzupełnij alt i opcjonalne tytuły. Po zatwierdzeniu wpisz podpis bezpośrednio
 `src/extensions/upload/strapi-server.js` wyłącza generowanie dodatkowych miniatur i formatów responsywnych oraz optymalizację przesyłanych plików. Autor przygotowuje pliki przed wysłaniem; wybór rozmiaru w formularzu zmienia klasę CSS, nie przeskalowuje pliku. Dotychczasowe pliki i wygenerowane wcześniej warianty pozostają zachowane. Nowe obrazy używają dokładnie przesłanych plików.
 
 Formularz: `src/admin/IllustrationDialog.jsx`; integracja modelu i starych klas: `src/admin/illustration.js`. Przy aktualizacji Strapi/CKEditora sprawdź również opakowanie pola w `src/admin/with-illustration-dialog.jsx`.
+
+## Galeria zdjęć
+
+W treści artykułu ustaw kursor w miejscu galerii i kliknij **Galeria → Dodaj zdjęcia z biblioteki**. Wybierz jeden lub kilka obrazów. Edytor użyje miniatury Strapi, jeśli jest dostępna, i powiąże ją z oryginałem. Miniaturę i powiększenie można też wybrać osobno. Uzupełnij tekst alternatywny i opis powiększenia, ustaw kolejność przyciskami **W górę** i **W dół**, następnie kliknij **Zastosuj** i zapisz artykuł.
+
+Aby zmienić galerię, zaznacz cały blok i kliknij **Edytuj galerię**. Po usunięciu ostatniego zdjęcia możesz zatwierdzić usunięcie galerii. Pliki pozostaną w bibliotece mediów.
+
+Edytor rozpoznaje dawne bloki `div#galeria` z odnośnikami zawierającymi pojedyncze obrazy. Zapisuje je jako `div.article-gallery`, dzięki czemu w artykule może być kilka galerii. Frontend obsługuje oba warianty.

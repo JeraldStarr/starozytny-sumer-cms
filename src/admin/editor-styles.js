@@ -90,6 +90,8 @@ export const articleEditorStyles = `
     margin-right: 0;
   }
 
+  .ck.ck-content .article-gallery { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .ck.ck-content .article-gallery img { width: 80px; height: 80px; object-fit: contain; pointer-events: none; }
   .ck.ck-content .article-toc,
   .ck.ck-content .notes,
   .ck.ck-content .notes_right,
