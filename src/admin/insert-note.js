@@ -10,12 +10,7 @@ const isNoteClass = className => notePositions.some(position => position.classNa
 
 const noteTemplate = className => `
   <div class="${className}">
-    <p class="naglowek_notes"><strong>Tytuł ramki</strong></p>
-    <p class="naglowek_notes">Nazwa grupy<br><em>(datowanie)</em></p>
-    <ol>
-      <li>Pierwsza pozycja</li>
-      <li>Druga pozycja</li>
-    </ol>
+    <p></p>
   </div>
 `;
 
@@ -85,9 +80,9 @@ class InsertNoteCommand extends Command {
         ? position
         : writer.createPositionAfter(block);
       const inserted = model.insertContent(fragment, insertionPosition);
-      const title = inserted.start.nodeAfter?.getChild?.(0);
-      if (title?.is('element', 'paragraph')) {
-        writer.setSelection(writer.createRangeIn(title));
+      const paragraph = inserted.start.nodeAfter?.getChild?.(0);
+      if (paragraph?.is('element', 'paragraph')) {
+        writer.setSelection(paragraph, 'start');
       }
     });
   }
