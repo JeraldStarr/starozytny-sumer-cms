@@ -17,13 +17,19 @@ export const articleEditorStyles = `
     border: 1px solid lightgray;
     height: 0;
   }
-  .ck.ck-content h1:not(:has(+ hr, + .ck-horizontal-line))::after,
-  .ck.ck-content h2:not(:has(+ hr, + .ck-horizontal-line))::after {
+  /* CKEditor keeps a filler break in an empty editable heading. */
+  .ck.ck-content :is(h1, h2):not(:empty, :has(> br[data-cke-filler]:only-child), :has(+ hr, + .ck-horizontal-line))::after {
     content: "";
     display: block;
     height: 0;
     margin: .5rem 0;
     border: 1px solid lightgray;
+  }
+  .ck.ck-content p.download:not(:empty):not(:has(> br[data-cke-filler]:only-child)) {
+    background: #fdfde6;
+    border: 1px solid #888;
+    color: #222;
+    padding: .5rem;
   }
   .ck.ck-content .wstep { font-weight: 600; color: #a67f00; }
   .ck.ck-content .daty_zrodla { font-size: .85em; opacity: .85; }

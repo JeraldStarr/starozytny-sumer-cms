@@ -22,7 +22,7 @@ export default class NormalParagraph extends Plugin {
     const editor = this.editor;
     editor.ui.componentFactory.add('normalParagraph', locale => {
       const button = new ButtonView(locale);
-      button.set({ label: 'Zwykły akapit', withText: true, tooltip: 'Zwykły akapit — bez wyróżnienia wstępu' });
+      button.set({ label: 'Zwykły akapit', withText: true, tooltip: 'Zwykły akapit — bez stylu blokowego' });
       button.bind('isEnabled').to(editor.commands.get('paragraph'), 'isEnabled');
       this.listenTo(button, 'execute', () => {
         applyNormalParagraph(editor);

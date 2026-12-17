@@ -1,6 +1,7 @@
 import { defaultHtmlPreset, setPluginConfig } from '@_sh/strapi-plugin-ckeditor';
 import { articleEditorStyles } from './editor-styles';
 import articleStyleDefinitions from './article-style-definitions.json';
+import { skipLegacyUnderlines } from './skip-legacy-underlines';
 import NormalParagraph from './normal-paragraph';
 import LinkTitle from './link-title';
 import ArticleIllustration from './illustration';
@@ -29,7 +30,7 @@ export default {
           licenseKey: 'GPL',
           language: { ui: 'pl', content: 'pl' },
           placeholder: 'Wpisz treść artykułu…',
-          plugins: [...defaultHtmlPreset.editorConfig.plugins, NormalParagraph, LinkTitle, ArticleIllustration, InsertNote, ArticleToc],
+          plugins: [...defaultHtmlPreset.editorConfig.plugins, skipLegacyUnderlines, NormalParagraph, LinkTitle, ArticleIllustration, InsertNote, ArticleToc],
           heading: {
             ...defaultHtmlPreset.editorConfig.heading,
             options: defaultHtmlPreset.editorConfig.heading.options.map(option =>
