@@ -1,0 +1,13 @@
+{
+  "kind": "singleType",
+  "collectionName": "link_tooltips",
+  "info": {
+    "singularName": "link-tooltip",
+    "pluralName": "link-tooltips",
+    "displayName": "Dymki odnośników zewnętrznych"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "items": { "type": "component", "component": "navigation.tooltip", "repeatable": true }
+  }
+}

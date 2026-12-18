@@ -5,5 +5,20 @@
     "classes": [
       "wstep"
     ]
+  },
+  {
+    "name": "Pobieranie PDF",
+    "element": "p",
+    "classes": ["download"]
+  },
+  {
+    "name": "Tabela standardowa",
+    "element": "table",
+    "classes": ["table-standard"]
+  },
+  {
+    "name": "Tabela informacyjna",
+    "element": "table",
+    "classes": ["table-info"]
   }
 ]

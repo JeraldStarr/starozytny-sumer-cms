@@ -17,21 +17,51 @@ export const articleEditorStyles = `
     border: 1px solid lightgray;
     height: 0;
   }
-  .ck.ck-content h1:not(:has(+ hr, + .ck-horizontal-line))::after,
-  .ck.ck-content h2:not(:has(+ hr, + .ck-horizontal-line))::after {
+  /* CKEditor keeps a filler break in an empty editable heading. */
+  .ck.ck-content :is(h1, h2):not(:empty, :has(> br[data-cke-filler]:only-child), :has(+ hr, + .ck-horizontal-line))::after {
     content: "";
     display: block;
     height: 0;
     margin: .5rem 0;
     border: 1px solid lightgray;
   }
+  .ck.ck-content p.download:not(:empty):not(:has(> br[data-cke-filler]:only-child)) {
+    background: #fdfde6;
+    border: 1px solid #888;
+    color: #222;
+    padding: .5rem;
+  }
   .ck.ck-content .wstep { font-weight: 600; color: #a67f00; }
   .ck.ck-content .daty_zrodla { font-size: .85em; opacity: .85; }
 
   /* Editing is linear: legacy floats and inline image widths must not
      squeeze captions or make subsequent paragraphs flow alongside images. */
+  .ck.ck-content figure.table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .ck.ck-content figure.table table {
+    margin: auto;
+    width: auto;
+    color: #222;
+    background: white;
+    border-collapse: collapse;
+  }
+  .ck.ck-content figure.table :is(th, td) {
+    border: 1px solid #222;
+    padding: 6px 10px;
+    text-align: center;
+  }
+  .ck.ck-content figure.table table:not(.table-info) tbody tr:nth-child(odd) { background: #e5e7ea; }
+  .ck.ck-content figure.table table.table-info { width: 75%; }
+  .ck.ck-content figure.table .table-info :is(th, td) { padding: 1em; }
+  .ck.ck-content figure.table th { background: #d3d9df; }
+  .ck.ck-content figure.table table:not(.table-info) > tbody > tr > th { background: transparent; }
+  .ck.ck-content figure.table figcaption { display: block; text-align: center; }
+
   .ck.ck-content figure.image,
-  .ck.ck-content figure:has(> figcaption),
+  .ck.ck-content figure:not(.table):has(> figcaption),
   .ck.ck-content .image-inline {
     display: block;
     position: relative;
@@ -46,7 +76,7 @@ export const articleEditorStyles = `
 
   .ck.ck-content figure.image > a { display: block; }
   .ck.ck-content figure.image img,
-  .ck.ck-content figure:has(> figcaption) img,
+  .ck.ck-content figure:not(.table):has(> figcaption) img,
   .ck.ck-content .image-inline img {
     display: block;
     float: none;
@@ -58,7 +88,7 @@ export const articleEditorStyles = `
     margin: 0 auto;
   }
 
-  .ck.ck-content figure > figcaption {
+  .ck.ck-content figure:not(.table) > figcaption {
     display: block;
     position: static;
     float: none;
@@ -84,6 +114,8 @@ export const articleEditorStyles = `
     margin-right: 0;
   }
 
+  .ck.ck-content .article-gallery { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .ck.ck-content .article-gallery img { width: 80px; height: 80px; object-fit: contain; pointer-events: none; }
   .ck.ck-content .article-toc,
   .ck.ck-content .notes,
   .ck.ck-content .notes_right,

@@ -2,6 +2,8 @@ async function configureFooterLabels(strapi) {
   const types = strapi.plugin('content-manager').service('content-types');
   const components = strapi.plugin('content-manager').service('components');
   for (const [service, model, labels] of [
+    [types, types.findContentType('api::link-tooltip.link-tooltip'), { items: 'Dymki' }],
+    [components, components.findComponent('navigation.tooltip'), { name: 'Nazwa serwisu', identifier: 'Identyfikator', topText: 'Tekst górny', bottomText: 'Tekst dolny', image: 'Grafika', alt: 'Tekst alternatywny (alt)' }],
     [types, types.findContentType('api::site-setting.site-setting'), {
       backToTopLabel: 'Etykieta odnośnika powrotu na górę',
       headerTitle: 'Tytuł w nagłówku',

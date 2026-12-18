@@ -103,3 +103,28 @@ Uzupełnij alt i opcjonalne tytuły. Po zatwierdzeniu wpisz podpis bezpośrednio
 `src/extensions/upload/strapi-server.js` wyłącza generowanie dodatkowych miniatur i formatów responsywnych oraz optymalizację przesyłanych plików. Autor przygotowuje pliki przed wysłaniem; wybór rozmiaru w formularzu zmienia klasę CSS, nie przeskalowuje pliku. Dotychczasowe pliki i wygenerowane wcześniej warianty pozostają zachowane. Nowe obrazy używają dokładnie przesłanych plików.
 
 Formularz: `src/admin/IllustrationDialog.jsx`; integracja modelu i starych klas: `src/admin/illustration.js`. Przy aktualizacji Strapi/CKEditora sprawdź również opakowanie pola w `src/admin/with-illustration-dialog.jsx`.
+
+## Galeria zdjęć
+
+W treści artykułu ustaw kursor w miejscu galerii i kliknij **Galeria → Dodaj zdjęcia z biblioteki**. Wybierz jeden lub kilka obrazów. Edytor użyje miniatury Strapi, jeśli jest dostępna, i powiąże ją z oryginałem. Miniaturę i powiększenie można też wybrać osobno. Uzupełnij tekst alternatywny i opis powiększenia, ustaw kolejność przyciskami **W górę** i **W dół**, następnie kliknij **Zastosuj** i zapisz artykuł.
+
+Aby zmienić galerię, zaznacz cały blok i kliknij **Edytuj galerię**. Po usunięciu ostatniego zdjęcia możesz zatwierdzić usunięcie galerii. Pliki pozostaną w bibliotece mediów.
+
+Edytor rozpoznaje dawne bloki `div#galeria` z odnośnikami zawierającymi pojedyncze obrazy. Zapisuje je jako `div.article-gallery`, dzięki czemu w artykule może być kilka galerii. Frontend obsługuje oba warianty.
+
+## Tabele w artykułach
+
+Wybierz **Wstaw tabelę**, wskaż liczbę wierszy i kolumn i ustaw kursor w komórce. W menu **Style** możesz wybrać jeden z dwóch wariantów.
+
+- **Tabela standardowa** sprawdza się w zestawieniach liczbowych. Ma naprzemienne tło wierszy. Taki wygląd otrzymuje także nowa tabela bez przypisanego stylu.
+- **Tabela informacyjna** służy do zestawień tekstowych. Zajmuje 75% szerokości na komputerze i całą dostępną szerokość na telefonie.
+
+Pasek tabeli pozwala ustawić nagłówki, scalać komórki i włączyć podpis. Źródło można wpisać w podpisie. Indeks dolny i górny są dostępne na głównym pasku edytora. Na wąskim ekranie szeroką tabelę można przewijać w poziomie.
+
+## Dymki odnośników zewnętrznych
+
+W **Menedżerze treści → Typy pojedyncze → Dymki odnośników zewnętrznych** dodaj dymek. Wpisz nazwę serwisu i stały identyfikator (np. `starozytnaAsyria`, bez znaku `#`). Możesz dostosować oba komunikaty, grafikę i tekst alternatywny. Zapisz i opublikuj ustawienia. Zmiana identyfikatora wymaga ponownego przypisania dymka w linkach.
+
+W CKEditorze zaznacz tekst i użyj **Ctrl+K**. Wpisz docelowy URL, wybierz **Dymek informacyjny** i zatwierdź. Dymek wymusza otwarcie nowej karty. Po wybraniu **Bez dymka** możesz samodzielnie ustawić otwieranie w nowej karcie. Zapisz i opublikuj artykuł.
+
+Lista w edytorze korzysta z publicznego zapytania GraphQL `linkTooltips`. Frontend rozpoznaje klasę `wyzwalacz` i atrybut `data-tooltip="#starozytnaAsyria"`. Bez opublikowanego dymka odnośnik nadal działa. Przy wdrożeniu zaktualizuj Strapi przed frontendem i przenieś ustawienia oraz grafikę wraz z treścią.

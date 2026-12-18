@@ -1,3 +1,4 @@
+import { addTooltipFields, updateLinkOptions } from './link-tooltip';
 import { Plugin, LinkUI, GeneralHtmlSupport, LabeledFieldView, FormRowView, createLabeledInputText, findAttributeRange } from 'ckeditor5';
 
 export default class LinkTitle extends Plugin {
@@ -22,6 +23,7 @@ export default class LinkTitle extends Plugin {
     };
     if (form.isRendered) trackFocus();
     else this.listenTo(form, 'render', trackFocus, { priority: 'low' });
+    const fields = addTooltipFields(editor, form);
     this.titleInput = title;
     this.pendingTitle = null;
     this.pendingBatch = null;
@@ -33,10 +35,12 @@ export default class LinkTitle extends Plugin {
       const selection = editor.model.document.selection;
       const selectedImage = selection.getSelectedElement();
       const attributes = selectedImage?.getAttribute('htmlLinkAttributes') || selection.getAttribute(attribute);
+      fields.open(attributes?.attributes);
       title.fieldView.value = attributes?.attributes?.title || '';
     });
     this.listenTo(form, 'submit', () => {
       if (!form.isValid()) return;
+      this.pendingOptions = fields.read();
       this.pendingTitle = title.fieldView.element.value.trim();
       this.pendingBatch = null;
     }, { priority: 'high' });
@@ -45,6 +49,7 @@ export default class LinkTitle extends Plugin {
     });
     this.listenTo(editor.commands.get('link'), 'execute', () => {
       if (this.pendingTitle === null) return;
+      const options = this.pendingOptions;
       const value = this.pendingTitle;
       const batch = this.pendingBatch;
       this.pendingTitle = null;
@@ -57,7 +62,7 @@ export default class LinkTitle extends Plugin {
           const attributes = { ...existing.attributes };
           if (value) attributes.title = value;
           else delete attributes.title;
-          writer.setAttribute('htmlLinkAttributes', { ...existing, attributes }, selectedImage);
+          writer.setAttribute('htmlLinkAttributes', updateLinkOptions({ ...existing, attributes }, options), selectedImage);
           return;
         }
         const htmlSupport = editor.plugins.get('GeneralHtmlSupport');
@@ -69,8 +74,14 @@ export default class LinkTitle extends Plugin {
           ranges = [findAttributeRange(position, 'linkHref', href, editor.model)];
         }
         for (const range of ranges) {
-          if (value) htmlSupport.setModelHtmlAttributes('a', { title: value }, range);
-          else htmlSupport.removeModelHtmlAttributes('a', 'title', range);
+          const key = htmlSupport.getGhsAttributeNameForElement('a');
+          for (const item of Array.from(range.getItems())) {
+            if (!item.hasAttribute('linkHref')) continue;
+            const next = updateLinkOptions(item.getAttribute(key), options);
+            if (value) next.attributes.title = value;
+            else delete next.attributes.title;
+            writer.setAttribute(key, next, item);
+          }
         }
       });
     }, { priority: 'low' });

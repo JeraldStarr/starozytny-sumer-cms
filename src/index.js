@@ -1,3 +1,4 @@
+const { tooltipUid, readPublishedTooltips, validateTooltipIds } = require('./utils/link-tooltips');
 const { sidebarUid, readPublishedSidebar, migrateSidebarImages, seedSidebar } = require('./utils/sidebar');
 const { mainMenuUid, readPublishedMenu, seedMainMenu } = require('./utils/main-menu');
 const settingsUid = 'api::site-setting.site-setting';
@@ -25,6 +26,7 @@ module.exports = {
   strapi.hook('strapi::content-types.beforeSync').register(() => migrateSidebarImages(strapi));
   const extension = strapi.plugin('graphql').service('extension');
   extension.shadowCRUD(mainMenuUid).disable();
+  extension.shadowCRUD(tooltipUid).disable();
   extension.shadowCRUD(sidebarUid).disable();
   extension.use({
    typeDefs: `
@@ -58,7 +60,16 @@ module.exports = {
      recentlyUpdated: [SidebarEntry!]
      mostVisited: [SidebarEntry!]
     }
+    type PublicLinkTooltip {
+     identifier: String!
+     name: String!
+     topText: String
+     bottomText: String
+     image: SidebarImage
+     alt: String
+    }
     extend type Query {
+     linkTooltips: [PublicLinkTooltip!]!
      sidebar: PublicSidebar
      mainMenu: [PublicMenuItem!]
      siteLabels: PublicSiteLabels
@@ -70,6 +81,7 @@ module.exports = {
      children: item => item.children ?? [],
     },
     Query: {
+     linkTooltips: () => readPublishedTooltips(strapi),
      sidebar: () => readPublishedSidebar(strapi),
      mainMenu: () => readPublishedMenu(strapi),
      siteLabels: () => readPublishedSettings(strapi),
@@ -81,6 +93,7 @@ module.exports = {
    },
    resolversConfig: {
     'Query.sidebar': { auth: false },
+    'Query.linkTooltips': { auth: false },
     'Query.mainMenu': { auth: false },
     'Query.siteLabels': { auth: false },
     'Query.backToTopLabel': { auth: false },
@@ -88,6 +101,7 @@ module.exports = {
   });
  },
  async bootstrap({ strapi }) {
+  strapi.documents.use(validateTooltipIds);
   await seedMainMenu(strapi);
   await seedSidebar(strapi);
   const contentTypes = strapi.plugin('content-manager').service('content-types');
