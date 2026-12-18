@@ -2,6 +2,7 @@ import { defaultHtmlPreset, setPluginConfig } from '@_sh/strapi-plugin-ckeditor'
 import { articleEditorStyles } from './editor-styles';
 import articleStyleDefinitions from './article-style-definitions.json';
 import { skipLegacyUnderlines } from './skip-legacy-underlines';
+import { tableStyles } from './table-styles';
 import NormalParagraph from './normal-paragraph';
 import LinkTitle from './link-title';
 import ArticleIllustration from './illustration';
@@ -28,10 +29,11 @@ export default {
         styles: articleEditorStyles,
         editorConfig: {
           ...defaultHtmlPreset.editorConfig,
+          link: { ...defaultHtmlPreset.editorConfig.link, addTargetToExternalLinks: false },
           licenseKey: 'GPL',
           language: { ui: 'pl', content: 'pl' },
           placeholder: 'Wpisz treść artykułu…',
-          plugins: [...defaultHtmlPreset.editorConfig.plugins, skipLegacyUnderlines, NormalParagraph, LinkTitle, ArticleIllustration, ArticleGallery, InsertNote, ArticleToc],
+          plugins: [...defaultHtmlPreset.editorConfig.plugins, tableStyles, skipLegacyUnderlines, NormalParagraph, LinkTitle, ArticleIllustration, ArticleGallery, InsertNote, ArticleToc],
           heading: {
             ...defaultHtmlPreset.editorConfig.heading,
             options: defaultHtmlPreset.editorConfig.heading.options.map(option =>
@@ -41,7 +43,7 @@ export default {
             ),
           },
           style: { definitions: articleStyleDefinitions },
-          toolbar: ['heading', 'articleIllustration', 'articleGallery', 'articleToc', 'insertNote', 'removeNote', 'normalParagraph', 'style', '|', 'fontSize', 'bold', 'italic', 'underline', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
+          toolbar: ['heading', 'articleIllustration', 'articleGallery', 'articleToc', 'insertNote', 'removeNote', 'normalParagraph', 'style', '|', 'fontSize', 'bold', 'italic', 'underline', 'subscript', 'superscript', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
           image: {
             ...defaultHtmlPreset.editorConfig.image,
             insert: { type: 'block' },
@@ -58,6 +60,7 @@ export default {
         styles: '.ck { --ck-editor-min-height: 160px; }',
         editorConfig: {
           ...defaultHtmlPreset.editorConfig,
+          link: { ...defaultHtmlPreset.editorConfig.link, addTargetToExternalLinks: false },
           licenseKey: 'GPL',
           language: { ui: 'pl', content: 'pl' },
           toolbar: ['bold', 'italic', 'link', '|', 'bulletedList', 'numberedList', '|', 'undo', 'redo'],

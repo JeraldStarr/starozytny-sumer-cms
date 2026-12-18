@@ -36,8 +36,32 @@ export const articleEditorStyles = `
 
   /* Editing is linear: legacy floats and inline image widths must not
      squeeze captions or make subsequent paragraphs flow alongside images. */
+  .ck.ck-content figure.table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .ck.ck-content figure.table table {
+    margin: auto;
+    width: auto;
+    color: #222;
+    background: white;
+    border-collapse: collapse;
+  }
+  .ck.ck-content figure.table :is(th, td) {
+    border: 1px solid #222;
+    padding: 6px 10px;
+    text-align: center;
+  }
+  .ck.ck-content figure.table table:not(.table-info) tbody tr:nth-child(odd) { background: #e5e7ea; }
+  .ck.ck-content figure.table table.table-info { width: 75%; }
+  .ck.ck-content figure.table .table-info :is(th, td) { padding: 1em; }
+  .ck.ck-content figure.table th { background: #d3d9df; }
+  .ck.ck-content figure.table table:not(.table-info) > tbody > tr > th { background: transparent; }
+  .ck.ck-content figure.table figcaption { display: block; text-align: center; }
+
   .ck.ck-content figure.image,
-  .ck.ck-content figure:has(> figcaption),
+  .ck.ck-content figure:not(.table):has(> figcaption),
   .ck.ck-content .image-inline {
     display: block;
     position: relative;
@@ -52,7 +76,7 @@ export const articleEditorStyles = `
 
   .ck.ck-content figure.image > a { display: block; }
   .ck.ck-content figure.image img,
-  .ck.ck-content figure:has(> figcaption) img,
+  .ck.ck-content figure:not(.table):has(> figcaption) img,
   .ck.ck-content .image-inline img {
     display: block;
     float: none;
@@ -64,7 +88,7 @@ export const articleEditorStyles = `
     margin: 0 auto;
   }
 
-  .ck.ck-content figure > figcaption {
+  .ck.ck-content figure:not(.table) > figcaption {
     display: block;
     position: static;
     float: none;

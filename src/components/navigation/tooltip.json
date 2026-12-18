@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_navigation_tooltips",
+  "info": { "displayName": "Dymek" },
+  "attributes": {
+    "name": { "type": "string", "required": true, "maxLength": 100 },
+    "identifier": { "type": "string", "required": true, "regex": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$" },
+    "topText": { "type": "string", "default": "Artykuł znajduje się w zewnętrznym serwisie:" },
+    "bottomText": { "type": "string", "default": "Kliknięcie spowoduje otwarcie nowej karty" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "alt": { "type": "string" }
+  }
+}
