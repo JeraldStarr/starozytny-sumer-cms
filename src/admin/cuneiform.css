@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Sumer Shar2";
+  src: url("./fonts/cuneiform/SumerShar2.woff2") format("woff2");
+  unicode-range: U+122B9;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Cuneiform";
+  src: url("./fonts/cuneiform/NotoSansCuneiform-Regular.woff2") format("woff2");
+  unicode-range: U+12000-1254F;
+  font-display: swap;
+}
+
+.ck.ck-content,
+.ck.ck-character-grid .ck-character-grid__tile .ck-button__label {
+  font-family: "Sumer Shar2", "Noto Sans Cuneiform", var(--ck-font-face, sans-serif);
+}

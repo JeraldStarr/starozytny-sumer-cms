@@ -61,8 +61,7 @@ export const articleEditorStyles = `
   .ck.ck-content figure.table figcaption { display: block; text-align: center; }
 
   .ck.ck-content figure.image,
-  .ck.ck-content figure:not(.table):has(> figcaption),
-  .ck.ck-content .image-inline {
+  .ck.ck-content figure:not(.table):has(> figcaption) {
     display: block;
     position: relative;
     float: none !important;
@@ -76,8 +75,7 @@ export const articleEditorStyles = `
 
   .ck.ck-content figure.image > a { display: block; }
   .ck.ck-content figure.image img,
-  .ck.ck-content figure:not(.table):has(> figcaption) img,
-  .ck.ck-content .image-inline img {
+  .ck.ck-content figure:not(.table):has(> figcaption) img {
     display: block;
     float: none;
     width: auto !important;
