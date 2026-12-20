@@ -134,3 +134,5 @@ Lista w edytorze korzysta z publicznego zapytania GraphQL `linkTooltips`. Fronte
 W treści artykułu, źródłach i źródłach ilustracji otwórz **Znaki specjalne** i wybierz **Sumeryjskie znaki liczbowe**, **Schematy znaków liczbowych** (duże ◯ i małe ○ koło), **Sumeryjskie znaki klinowe** lub **Znaki transliteracyjne**. Kliknięcie symbolu wstawia zwykły tekst Unicode. Listę znaków i ich opisy można uzupełniać w `src/admin/sumerian-characters.js`.
 
 Panel i frontend używają lokalnych kopii Noto Sans Cuneiform Regular (Google Fonts, SIL OFL 1.1). Licencja znajduje się w `public/fonts/cuneiform/OFL.txt`. Krój pokazuje jeden wariant graficzny znaku. Przy omawianiu kształtu konkretnego zabytku lub dawnego wariantu pisma warto zachować ilustrację.
+
+Dla znaku 𒊹 (ŠAR₂, 3600, U+122B9) edytor i strona używają własnego wariantu klinowego Sumer Shar2. Aby odtworzyć plik WOFF2, uruchom `python3 scripts/build-shar2.py` z pakietami fontTools i Brotli, a następnie skopiuj plik z `src/admin/fonts/cuneiform/` do `public/fonts/cuneiform/` w projekcie web.

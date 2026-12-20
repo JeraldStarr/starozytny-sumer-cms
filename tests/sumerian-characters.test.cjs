@@ -14,7 +14,7 @@ test('special character groups insert individual Unicode symbols with unique tit
     assert.ok(title.endsWith('U+' + character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')));
   }
   for (const [group, sample] of [
-    ['Sumeryjskie znaki liczbowe', '𒁹𒌋𒀸'],
+    ['Sumeryjskie znaki liczbowe', '𒁹𒌋𒀸𒊹'],
     ['Schematy znaków liczbowych', '◯○'],
     ['Sumeryjskie znaki klinowe', '𒀭𒈗'],
     ['Znaki transliteracyjne', 'šḫ₂ᵈ'],
