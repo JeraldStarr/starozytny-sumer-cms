@@ -128,3 +128,9 @@ W **Menedżerze treści → Typy pojedyncze → Dymki odnośników zewnętrznych
 W CKEditorze zaznacz tekst i użyj **Ctrl+K**. Wpisz docelowy URL, wybierz **Dymek informacyjny** i zatwierdź. Dymek wymusza otwarcie nowej karty. Po wybraniu **Bez dymka** możesz samodzielnie ustawić otwieranie w nowej karcie. Zapisz i opublikuj artykuł.
 
 Lista w edytorze korzysta z publicznego zapytania GraphQL `linkTooltips`. Frontend rozpoznaje klasę `wyzwalacz` i atrybut `data-tooltip="#starozytnaAsyria"`. Bez opublikowanego dymka odnośnik nadal działa. Przy wdrożeniu zaktualizuj Strapi przed frontendem i przenieś ustawienia oraz grafikę wraz z treścią.
+
+## Pismo klinowe i transliteracja
+
+W treści artykułu, źródłach i źródłach ilustracji otwórz **Znaki specjalne** i wybierz **Sumeryjskie znaki liczbowe**, **Schematy znaków liczbowych** (duże ◯ i małe ○ koło), **Sumeryjskie znaki klinowe** lub **Znaki transliteracyjne**. Kliknięcie symbolu wstawia zwykły tekst Unicode. Listę znaków i ich opisy można uzupełniać w `src/admin/sumerian-characters.js`.
+
+Panel i frontend używają lokalnych kopii Noto Sans Cuneiform Regular (Google Fonts, SIL OFL 1.1). Licencja znajduje się w `public/fonts/cuneiform/OFL.txt`. Krój pokazuje jeden wariant graficzny znaku. Przy omawianiu kształtu konkretnego zabytku lub dawnego wariantu pisma warto zachować ilustrację.

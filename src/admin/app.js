@@ -1,3 +1,5 @@
+import './cuneiform.css';
+import { characterOrder, sumerianCharacters } from './sumerian-characters';
 import { defaultHtmlPreset, setPluginConfig } from '@_sh/strapi-plugin-ckeditor';
 import { articleEditorStyles } from './editor-styles';
 import articleStyleDefinitions from './article-style-definitions.json';
@@ -33,7 +35,8 @@ export default {
           licenseKey: 'GPL',
           language: { ui: 'pl', content: 'pl' },
           placeholder: 'Wpisz treść artykułu…',
-          plugins: [...defaultHtmlPreset.editorConfig.plugins, tableStyles, skipLegacyUnderlines, NormalParagraph, LinkTitle, ArticleIllustration, ArticleGallery, InsertNote, ArticleToc],
+          specialCharacters: { order: characterOrder },
+          plugins: [...defaultHtmlPreset.editorConfig.plugins, sumerianCharacters, tableStyles, skipLegacyUnderlines, NormalParagraph, LinkTitle, ArticleIllustration, ArticleGallery, InsertNote, ArticleToc],
           heading: {
             ...defaultHtmlPreset.editorConfig.heading,
             options: defaultHtmlPreset.editorConfig.heading.options.map(option =>
@@ -64,7 +67,8 @@ export default {
           licenseKey: 'GPL',
           language: { ui: 'pl', content: 'pl' },
           toolbar: ['bold', 'italic', 'link', '|', 'bulletedList', 'numberedList', '|', 'undo', 'redo'],
-          plugins: [...defaultHtmlPreset.editorConfig.plugins, LinkTitle],
+          specialCharacters: { order: characterOrder },
+          plugins: [...defaultHtmlPreset.editorConfig.plugins, sumerianCharacters, LinkTitle],
           placeholder: 'Dodaj pozycje listy źródeł…',
         },
       }],
