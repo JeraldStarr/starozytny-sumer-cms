@@ -13,6 +13,11 @@ export const articleEditorStyles = `
   .article-toc-dialog select.ck-input { width: 100%; }
 
   .ck.ck-content { line-height: 1.6; overflow-wrap: break-word; }
+  .ck.ck-content details.article-details { margin: 1em 0; padding: 12px; border: 1px solid #bbb; }
+  .ck.ck-content details.article-details > summary { font-weight: bold; cursor: text; list-style: none; }
+  .ck.ck-content details.article-details > summary:has(> br:only-child)::before { content: "Tytuł sekcji"; color: #777; }
+  .ck.ck-content details.article-details::before { content: "Domyślnie zwinięta"; color: #666; font-size: .8em; }
+  .ck.ck-content details.article-details[data-default-open="true"]::before { content: "Domyślnie rozwinięta"; }
   .ck.ck-content hr {
     border: 1px solid lightgray;
     height: 0;

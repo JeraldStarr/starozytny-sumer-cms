@@ -10,6 +10,7 @@ import LinkTitle from './link-title';
 import ArticleIllustration from './illustration';
 import ArticleGallery from './gallery';
 import InsertNote from './insert-note';
+import ArticleDetails from './article-details';
 import ArticleToc from './article-toc';
 import withIllustrationDialog from './with-illustration-dialog';
 
@@ -36,7 +37,7 @@ export default {
           language: { ui: 'pl', content: 'pl' },
           placeholder: 'Wpisz treść artykułu…',
           specialCharacters: { order: characterOrder },
-          plugins: [...defaultHtmlPreset.editorConfig.plugins, sumerianCharacters, tableStyles, skipLegacyUnderlines, NormalParagraph, LinkTitle, ArticleIllustration, ArticleGallery, InsertNote, ArticleToc],
+          plugins: [...defaultHtmlPreset.editorConfig.plugins, sumerianCharacters, tableStyles, skipLegacyUnderlines, NormalParagraph, LinkTitle, ArticleIllustration, ArticleGallery, InsertNote, ArticleDetails, ArticleToc],
           heading: {
             ...defaultHtmlPreset.editorConfig.heading,
             options: defaultHtmlPreset.editorConfig.heading.options.map(option =>
@@ -46,7 +47,7 @@ export default {
             ),
           },
           style: { definitions: articleStyleDefinitions },
-          toolbar: ['heading', 'articleIllustration', 'articleGallery', 'articleToc', 'insertNote', 'removeNote', 'normalParagraph', 'style', '|', 'fontSize', 'bold', 'italic', 'underline', 'subscript', 'superscript', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
+          toolbar: ['heading', 'articleIllustration', 'articleGallery', 'articleToc', 'articleDetails', 'insertNote', 'removeNote', 'normalParagraph', 'style', '|', 'fontSize', 'bold', 'italic', 'underline', 'subscript', 'superscript', 'link', '|', 'bulletedList', 'numberedList', 'blockQuote', '|', 'insertTable', 'horizontalLine', 'specialCharacters', '|', 'undo', 'redo'],
           image: {
             ...defaultHtmlPreset.editorConfig.image,
             insert: { type: 'block' },
