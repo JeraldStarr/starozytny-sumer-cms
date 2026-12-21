@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Test sekcji rozwijanej w CKEditorze</title>
+<link rel="stylesheet" href="../node_modules/ckeditor5/dist/browser/ckeditor5.css">
+<script type="importmap">
+  { "imports": { "ckeditor5": "../node_modules/ckeditor5/dist/browser/ckeditor5.js" } }
+</script>
+<pre id="result">Test w toku…</pre>
+<div id="editor"></div>
+<script type="module">
+  import { ClassicEditor, Essentials, Paragraph } from 'ckeditor5';
+  import ArticleDetails from '../src/admin/article-details.js';
+
+  const result = document.querySelector('#result');
+  const check = (condition, message) => {
+    if (!condition) throw Error(message);
+  };
+  try {
+    const editor = await ClassicEditor.create(document.querySelector('#editor'), {
+      licenseKey: 'GPL',
+      plugins: [Essentials, Paragraph, ArticleDetails],
+      toolbar: ['articleDetails'],
+      htmlSupport: { allow: [{ name: /.*/, attributes: true, classes: true }] },
+    });
+    const run = action => editor.execute('articleDetails', action);
+    const model = editor.model;
+    const root = model.document.getRoot();
+    const selectTitle = () => model.change(writer => writer.setSelection(root.getChild(1).getChild(0), 0));
+
+    editor.setData('<p>A</p><details class="article-details" open><summary>Recepta 4</summary><p>Opis</p></details><p>B</p>');
+    selectTitle();
+    check(editor.commands.get('articleDetails').value === false, 'Stan starszej recepty');
+    run('expand');
+    editor.setData(editor.getData());
+    selectTitle();
+    check(editor.commands.get('articleDetails').value === true, 'Stan po zapisie');
+    run('collapse');
+    check(!editor.getData().includes('data-default-open'), 'Zwinięcie');
+    run('remove');
+    check(editor.getData() === '<p>A</p><p>B</p>', 'Usuwanie');
+    model.change(writer => writer.setSelection(root.getChild(0), 0));
+    run('insert');
+    editor.execute('insertText', { text: 'Tytuł' });
+    editor.keystrokes.press({ keyCode: 13, preventDefault() {}, stopPropagation() {} });
+    editor.execute('insertText', { text: 'Treść' });
+    check(editor.getData().includes('<summary>Tytuł</summary><p>Treść</p>'), 'Wpisywanie treści');
+    run('after');
+    check(model.document.selection.getFirstPosition().parent === root.getChild(2), 'Akapit po sekcji');
+    result.textContent = 'PASS';
+  } catch (error) {
+    result.textContent = 'FAIL ' + error.message;
+    throw error;
+  }
+</script>
+</html>
