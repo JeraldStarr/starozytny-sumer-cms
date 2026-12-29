@@ -15,3 +15,7 @@ public/uploads/*
 .strapi-updater.json
 
 .backups/
+
+# Strapi data migration logs
+/export_*.log
+/transfer_*.log
