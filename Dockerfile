@@ -34,12 +34,20 @@ ENV NODE_ENV=production \
 
 COPY --from=build --chown=node:node /app /app
 
-RUN mkdir -p /app/public/uploads /app/database/migrations \
+# Keep static assets outside the mounted public volume
+RUN mkdir -p /app/public-static \
+    && cp -a /app/public/. /app/public-static/ \
+    && rm -rf /app/public-static/uploads \
+    && mkdir -p /app/public/uploads /app/database/migrations \
     && chown node:node /app \
-    && chown -R node:node /app/public/uploads /app/database
+    && chown -R node:node /app/public /app/public-static /app/database
+
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/strapi-entrypoint.sh
 
 USER node
 
 EXPOSE 1337
+
+ENTRYPOINT ["/usr/local/bin/strapi-entrypoint.sh"]
 
 CMD ["npm", "run", "start"]
