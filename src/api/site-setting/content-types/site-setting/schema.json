@@ -10,6 +10,11 @@
     "draftAndPublish": true
   },
   "attributes": {
+    "showAnalyticsConsent": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
     "backToTopLabel": {
       "type": "string",
       "required": true,
