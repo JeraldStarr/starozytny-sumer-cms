@@ -5,6 +5,7 @@ async function configureFooterLabels(strapi) {
     [types, types.findContentType('api::link-tooltip.link-tooltip'), { items: 'Dymki' }],
     [components, components.findComponent('navigation.tooltip'), { name: 'Nazwa serwisu', identifier: 'Identyfikator', topText: 'Tekst górny', bottomText: 'Tekst dolny', image: 'Grafika', alt: 'Tekst alternatywny (alt)' }],
     [types, types.findContentType('api::site-setting.site-setting'), {
+      showAnalyticsConsent: 'Pokazuj baner zgody na Google Analytics (po wyłączeniu automatyczny pomiar z cookies)',
       backToTopLabel: 'Etykieta odnośnika powrotu na górę',
       headerTitle: 'Tytuł w nagłówku',
       headerSubtitle: 'Podtytuł w nagłówku',
@@ -25,7 +26,8 @@ async function configureFooterLabels(strapi) {
     let changed = false;
     for (const [field, label] of Object.entries(labels)) {
       const edit = config.metadatas?.[field]?.edit;
-      if (edit && (!edit.label || edit.label === field)) { edit.label = label; changed = true; }
+      if (edit && (!edit.label || edit.label === field ||
+        (field === 'showAnalyticsConsent' && edit.label === 'Pokazuj baner zgody na Google Analytics (po wyłączeniu automatyczny pomiar bez cookies dla nowych osób)'))) { edit.label = label; changed = true; }
     }
     if (changed) await service.updateConfiguration(model, config);
   }

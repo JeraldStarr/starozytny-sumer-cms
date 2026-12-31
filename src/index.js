@@ -4,6 +4,7 @@ const { mainMenuUid, readPublishedMenu, seedMainMenu } = require('./utils/main-m
 const settingsUid = 'api::site-setting.site-setting';
 const settingsAttributes = require('./api/site-setting/content-types/site-setting/schema.json').attributes;
 const settingsFields = [
+ 'showAnalyticsConsent',
  'backToTopLabel',
  'headerTitle',
  'headerSubtitle',
@@ -31,7 +32,7 @@ module.exports = {
   extension.use({
    typeDefs: `
     type PublicSiteLabels {
-     ${settingsFields.map(field => `${field}: String`).join(' ')}
+     ${settingsFields.map(field => `${field}: ${settingsAttributes[field].type === "boolean" ? "Boolean" : "String"}`).join(' ')}
     }
     type PublicMenuItem {
      name: String
